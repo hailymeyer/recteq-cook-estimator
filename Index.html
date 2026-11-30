@@ -33,6 +33,9 @@
     .small-btn:hover, .timer-btn:hover { background: #52525b; }
     .status-text { font-size: .8rem; color: #a1a1aa; margin-top: 6px; min-height: 1.1em; }
     .error-text { color: #fca5a5; }
+    .grill-temp-control { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; margin-top: 6px; }
+    input[type="range"] { width: 100%; height: 42px; margin: 0; accent-color: #dc2626; cursor: pointer; }
+    .grill-temp-value { min-width: 5.5ch; color: #f87171; font-weight: bold; text-align: right; font-size: 1.05rem; }
     .calc-btn { width: 100%; margin-top: 20px; padding: 14px; background: #dc2626; color: white; border: none; border-radius: 6px; font-size: 1.05rem; font-weight: bold; cursor: pointer; }
     .calc-btn:hover { background: #b91c1c; }
     .results { margin-top: 22px; padding: 18px; background: #18181b; border-radius: 8px; border-left: 4px solid #ef4444; }
@@ -132,7 +135,10 @@
   <label for="weight">Meat Weight (lbs)</label>
   <input type="number" id="weight" value="3" min="0.5" max="30" step="0.25" required oninput="runCalculation()">
   <label for="grillTemp">recteq Set Temperature (F)</label>
-  <input type="number" id="grillTemp" value="225" min="180" max="500" step="5" required oninput="runCalculation()">
+  <div class="grill-temp-control">
+    <input type="range" id="grillTemp" value="225" min="180" max="500" step="5" oninput="runCalculation()" aria-valuemin="180" aria-valuemax="500" aria-label="recteq set temperature">
+    <output class="grill-temp-value" id="grillTempOut" for="grillTemp">225 F</output>
+  </div>
 
   <label for="weatherMode">Outdoor Temp Source</label>
   <select id="weatherMode" onchange="onWeatherModeChange()">
@@ -325,7 +331,6 @@
     } else {
       minutes = weight * profile.rate * tempFactor;
     }
-    // This small weather allowance is a planning heuristic only, not a physical grill model.
     if (outdoorTemp < 60) minutes *= 1 + Math.min(0.12, (60 - outdoorTemp) * 0.002);
     return Math.max(5, minutes);
   }
@@ -360,6 +365,11 @@
     const grillTemp = validateInput('grillTemp', 'Grill temperature');
     const outdoorTemp = validateInput('outdoorTemp', 'Outdoor temperature');
     const thickness = validateInput('thickness', 'Thickness');
+    if (grillTemp !== null) {
+      $('grillTempOut').textContent = grillTemp + ' F';
+      $('grillTemp').setAttribute('aria-valuenow', String(grillTemp));
+      $('grillTemp').setAttribute('aria-valuetext', grillTemp + ' degrees Fahrenheit');
+    }
     const valid = weight !== null && grillTemp !== null && outdoorTemp !== null && (!$('thicknessGroup').style.display || $('thicknessGroup').style.display === 'none' || thickness !== null);
     $('calculateButton').disabled = !valid;
     if (!valid) {
