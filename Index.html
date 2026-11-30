@@ -3,238 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18181b">
   <title>recteq Cook Time and Dinner Planner</title>
   <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #18181b;
-      color: #f4f4f5;
-      max-width: 520px;
-      margin: 24px auto;
-      padding: 16px;
+      background-color: #18181b; color: #f4f4f5; max-width: 552px;
+      margin: 24px auto; padding: 16px;
     }
-    .card {
-      background: #27272a;
-      padding: 22px;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
-      border-top: 4px solid #dc2626;
-    }
-    .brand-header {
-      text-align: center;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #3f3f46;
-    }
-    .brand-logo {
-      max-width: 210px;
-      height: auto;
-      display: block;
-      margin: 0 auto 4px auto;
-    }
-    .brand-subtitle {
-      font-size: 0.8rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #a1a1aa;
-      font-weight: 700;
-      margin: 0;
-    }
-    label {
-      display: block;
-      margin-top: 14px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #d4d4d8;
-    }
+    .card { background: #27272a; padding: 22px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.45); border-top: 4px solid #dc2626; }
+    .brand-header { text-align: center; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #3f3f46; }
+    .brand-logo { max-width: 210px; height: auto; display: block; margin: 0 auto 4px; }
+    .brand-subtitle { font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase; color: #a1a1aa; font-weight: 700; margin: 0; }
+    label { display: block; margin-top: 14px; font-weight: 600; font-size: .9rem; color: #d4d4d8; }
     select, input[type="number"], input[type="text"], input[type="time"] {
-      width: 100%;
-      padding: 10px;
-      margin-top: 6px;
-      border-radius: 6px;
-      border: 1px solid #3f3f46;
-      background: #18181b;
-      color: #fff;
-      font-size: 1rem;
-      box-sizing: border-box;
+      width: 100%; padding: 10px; margin-top: 6px; border-radius: 6px; border: 1px solid #3f3f46;
+      background: #18181b; color: #fff; font-size: 1rem;
     }
-    input:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    .schedule-box {
-      background: #18181b;
-      border: 1px solid #3f3f46;
-      border-radius: 8px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-    .schedule-box label:first-child {
-      margin-top: 0;
-    }
-    .zip-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 6px;
-    }
-    .zip-row input {
-      margin-top: 0;
-      flex: 1;
-    }
-    .small-btn {
-      background: #3f3f46;
-      color: #f4f4f5;
-      border: none;
-      padding: 0 14px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .small-btn:hover {
-      background: #52525b;
-    }
-    .status-text {
-      font-size: 0.8rem;
-      color: #a1a1aa;
-      margin-top: 6px;
-      min-height: 1.1em;
-    }
-    .calc-btn {
-      width: 100%;
-      margin-top: 20px;
-      padding: 14px;
-      background: #dc2626;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 1.05rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .calc-btn:hover {
-      background: #b91c1c;
-    }
-    .results {
-      margin-top: 22px;
-      padding: 18px;
-      background: #18181b;
-      border-radius: 8px;
-      border-left: 4px solid #ef4444;
-    }
-    .timeline-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .time-card {
-      background: #27272a;
-      padding: 10px 12px;
-      border-radius: 6px;
-      border: 1px solid #3f3f46;
-    }
-    .time-card.full {
-      grid-column: 1 / -1;
-      border-color: #dc2626;
-    }
-    .time-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #a1a1aa;
-      display: block;
-      margin-bottom: 4px;
-    }
-    .time-value {
-      font-size: 1.05rem;
-      font-weight: bold;
-      color: #f87171;
-    }
-    .results p {
-      margin: 7px 0;
-      font-size: 0.95rem;
-    }
-    .highlight {
-      color: #f87171;
-      font-weight: bold;
-    }
-    .note {
-      font-size: 0.82rem;
-      color: #a1a1aa;
-      margin-top: 12px;
-      line-height: 1.4;
-    }
-    .timer-section {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid #3f3f46;
-      text-align: center;
-    }
-    .timer-title {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #a1a1aa;
-      margin: 0 0 8px 0;
-    }
-    .timer-display {
-      font-size: 2.2rem;
-      font-weight: bold;
-      font-variant-numeric: tabular-nums;
-      color: #f4f4f5;
-      margin: 6px 0 12px 0;
-    }
-    .timer-controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .timer-btn {
-      background: #3f3f46;
-      color: #f4f4f5;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .timer-btn.primary {
-      background: #dc2626;
-      color: #fff;
-    }
-    .timer-btn.wrap {
-      background: #d97706;
-      color: #fff;
-    }
-    .alarm-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 12px;
-      font-size: 0.82rem;
-      color: #d4d4d8;
+    input:disabled { opacity: .6; cursor: not-allowed; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .schedule-box { background: #18181b; border: 1px solid #3f3f46; border-radius: 8px; padding: 12px; margin-top: 10px; }
+    .schedule-box label:first-child { margin-top: 0; }
+    .zip-row { display: flex; gap: 8px; margin-top: 6px; }
+    .zip-row input { margin-top: 0; flex: 1; min-width: 0; }
+    .small-btn { background: #3f3f46; color: #f4f4f5; border: none; padding: 0 14px; border-radius: 6px; font-size: .9rem; font-weight: 600; cursor: pointer; min-height: 42px; }
+    .small-btn:hover, .timer-btn:hover { background: #52525b; }
+    .status-text { font-size: .8rem; color: #a1a1aa; margin-top: 6px; min-height: 1.1em; }
+    .error-text { color: #fca5a5; }
+    .calc-btn { width: 100%; margin-top: 20px; padding: 14px; background: #dc2626; color: white; border: none; border-radius: 6px; font-size: 1.05rem; font-weight: bold; cursor: pointer; }
+    .calc-btn:hover { background: #b91c1c; }
+    .results { margin-top: 22px; padding: 18px; background: #18181b; border-radius: 8px; border-left: 4px solid #ef4444; }
+    .timeline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .time-card { background: #27272a; padding: 10px 12px; border-radius: 6px; border: 1px solid #3f3f46; min-width: 0; }
+    .time-card.full { grid-column: 1 / -1; border-color: #dc2626; }
+    .time-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .8px; color: #a1a1aa; display: block; margin-bottom: 4px; }
+    .time-value { font-size: 1.05rem; font-weight: bold; color: #f87171; overflow-wrap: anywhere; }
+    .results p { margin: 7px 0; font-size: .95rem; }
+    .highlight { color: #f87171; font-weight: bold; }
+    .note { font-size: .82rem; color: #a1a1aa; margin-top: 12px; line-height: 1.4; }
+    .disclaimer { border-top: 1px solid #3f3f46; padding-top: 10px; }
+    .timer-section { margin-top: 18px; padding-top: 16px; border-top: 1px solid #3f3f46; text-align: center; }
+    .timer-title { font-size: .85rem; text-transform: uppercase; letter-spacing: 1px; color: #a1a1aa; margin: 0 0 8px; }
+    .timer-display { font-size: 2.2rem; font-weight: bold; font-variant-numeric: tabular-nums; color: #f4f4f5; margin: 6px 0 12px; }
+    .timer-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .timer-btn { background: #3f3f46; color: #f4f4f5; border: none; padding: 8px 12px; border-radius: 6px; font-size: .85rem; font-weight: 600; cursor: pointer; min-height: 42px; }
+    .timer-btn.primary { background: #dc2626; color: #fff; }
+    .timer-btn.wrap { background: #d97706; color: #fff; }
+    .alarm-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; font-size: .82rem; color: #d4d4d8; }
+    .alarm-label { margin: 0; font-weight: normal; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .conditional { display: none; }
+    @media (max-width: 420px) {
+      body { margin: 0 auto; padding: 8px; }
+      .card { padding: 16px; }
+      .timeline-grid { grid-template-columns: 1fr; }
+      .time-card.full { grid-column: auto; }
+      .zip-row { flex-direction: column; }
+      .small-btn { min-height: 42px; }
+      .timer-display { font-size: 1.9rem; }
     }
   </style>
 </head>
 <body>
-
-<div class="card">
-  <div class="brand-header">
+<main class="card">
+  <header class="brand-header">
     <svg class="brand-logo" viewBox="0 0 320 95" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="recteq Cook Estimator">
       <path d="M122 14 C112 22, 114 36, 134 40 L142 35 C128 32, 125 22, 131 13 C127 12, 124 12, 122 14 Z" fill="#dc2626"/>
       <path d="M198 14 C208 22, 206 36, 186 40 L178 35 C192 32, 195 22, 189 13 C193 12, 196 12, 198 14 Z" fill="#dc2626"/>
       <path d="M144 33 L176 33 L169 45 L151 45 Z" fill="#a1a1aa"/>
       <circle cx="160" cy="48" r="5" fill="none" stroke="#dc2626" stroke-width="2.5"/>
-      <text x="160" y="84" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="40" letter-spacing="2" fill="#f4f4f5">
-        rec<tspan fill="#dc2626">teq</tspan>
-      </text>
+      <text x="160" y="84" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="40" letter-spacing="2" fill="#f4f4f5">rec<tspan fill="#dc2626">teq</tspan></text>
     </svg>
     <p class="brand-subtitle">Cook &amp; Dinner Schedule Planner</p>
-  </div>
+  </header>
 
   <div class="schedule-box">
     <label for="scheduleMode">When are you cooking?</label>
@@ -242,10 +85,9 @@
       <option value="now" selected>Start Now (Show When Dinner Is Ready)</option>
       <option value="end">End By Dinner Time (Show When to Put Meat On)</option>
     </select>
-
-    <div id="dinnerTimeGroup" style="display:none;">
+    <div id="dinnerTimeGroup" class="conditional">
       <label for="dinnerTime">Target Dinner / Ready-to-Serve Time</label>
-      <input type="time" id="dinnerTime" value="18:30" onchange="runCalculation()">
+      <input type="time" id="dinnerTime" value="18:30" oninput="runCalculation()">
     </div>
   </div>
 
@@ -259,13 +101,13 @@
     <option value="pork_ribs_baby">Pork Ribs (Baby Back)</option>
     <option value="pork_ribs_spare">Pork Ribs (Spare / St. Louis)</option>
     <option value="pork_loin">Pork Loin / Tenderloin / Chops</option>
-    <option value="poultry">Chicken / Turkey (Whole or Pieces)</option>
+    <option value="poultry">Chicken / Turkey</option>
     <option value="salmon">Salmon Fillet</option>
   </select>
 
   <div id="donenessGroup">
-    <label for="doneness">Beef Doneness</label>
-    <select id="doneness" onchange="runCalculation()">
+    <label for="doneness">Beef Doneness (estimate; use a thermometer)</label>
+    <select id="doneness" oninput="runCalculation()">
       <option value="125">Rare (Target: 125 F | Pull at 120 F)</option>
       <option value="135">Medium-Rare (Target: 135 F | Pull at 130 F)</option>
       <option value="145" selected>Medium (Target: 145 F | Pull at 140 F)</option>
@@ -273,12 +115,24 @@
       <option value="160">Well Done (Target: 160 F | Pull at 155 F)</option>
     </select>
   </div>
+  <div id="thicknessGroup" class="conditional">
+    <label for="thickness">Approximate thickness (inches)</label>
+    <input type="number" id="thickness" value="1.5" min="0.5" max="6" step="0.25" oninput="runCalculation()" aria-describedby="profileHelp">
+  </div>
+  <div id="poultryGroup" class="conditional">
+    <label for="poultryType">Poultry cut</label>
+    <select id="poultryType" oninput="runCalculation()">
+      <option value="pieces">Pieces / parts</option>
+      <option value="whole_chicken">Whole chicken</option>
+      <option value="whole_turkey">Whole turkey</option>
+    </select>
+  </div>
+  <div id="profileHelp" class="status-text">Thickness is a rough timing input; shape and starting temperature also matter.</div>
 
   <label for="weight">Meat Weight (lbs)</label>
-  <input type="number" id="weight" value="3" min="0.5" max="30" step="0.25" onchange="runCalculation()">
-
+  <input type="number" id="weight" value="3" min="0.5" max="30" step="0.25" required oninput="runCalculation()">
   <label for="grillTemp">recteq Set Temperature (F)</label>
-  <input type="number" id="grillTemp" value="225" min="180" max="500" step="5" onchange="runCalculation()">
+  <input type="number" id="grillTemp" value="225" min="180" max="500" step="5" required oninput="runCalculation()">
 
   <label for="weatherMode">Outdoor Temp Source</label>
   <select id="weatherMode" onchange="onWeatherModeChange()">
@@ -286,439 +140,309 @@
     <option value="zip">US ZIP Code Lookup</option>
     <option value="gps">Current GPS Location</option>
   </select>
-
-  <div id="zipGroup" style="display:none;">
+  <div id="zipGroup" class="conditional">
     <label for="zipCode">US ZIP Code</label>
     <div class="zip-row">
-      <input type="text" id="zipCode" placeholder="e.g. 62301" maxlength="5" inputmode="numeric">
-      <button type="button" class="small-btn" onclick="fetchWeatherByZip()">Get Temp</button>
+      <input type="text" id="zipCode" placeholder="e.g. 62301" maxlength="5" inputmode="numeric" autocomplete="postal-code" aria-describedby="weatherStatus">
+      <button type="button" class="small-btn" id="zipButton" onclick="fetchWeatherByZip()">Get Temp</button>
     </div>
   </div>
-
   <label for="outdoorTemp">Outdoor Temperature (F)</label>
-  <input type="number" id="outdoorTemp" value="65" min="-30" max="120" step="1" onchange="runCalculation()">
-  <div class="status-text" id="weatherStatus">Adjust temperature above or switch source to ZIP / GPS.</div>
+  <input type="number" id="outdoorTemp" value="65" min="-30" max="120" step="1" required oninput="runCalculation()" aria-describedby="weatherStatus">
+  <div class="status-text" id="weatherStatus" role="status" aria-live="polite">Adjust temperature above or switch source to ZIP / GPS.</div>
 
-  <button type="button" class="calc-btn" onclick="runCalculation()">Calculate Cook &amp; Dinner Schedule</button>
-
-  <div class="results" id="results">
+  <button type="button" class="calc-btn" id="calculateButton" onclick="runCalculation()">Calculate Cook &amp; Dinner Schedule</button>
+  <section class="results" id="results" aria-label="Cook schedule results" aria-live="polite">
     <div class="timeline-grid">
-      <div class="time-card">
-        <span class="time-label">Put Meat on Grill</span>
-        <span class="time-value" id="startTimeOut">--:--</span>
-      </div>
-      <div class="time-card" id="stallCard" style="display:none;">
-        <span class="time-label">Est. Stall / Wrap</span>
-        <span class="time-value" id="stallTimeOut">--:--</span>
-      </div>
-      <div class="time-card">
-        <span class="time-label">Est. Pull from Grill</span>
-        <span class="time-value" id="pullTimeOutClock">--:--</span>
-      </div>
-      <div class="time-card full">
-        <span class="time-label">Ready to Serve (After Rest)</span>
-        <span class="time-value" id="serveTimeOut">--:--</span>
-      </div>
+      <div class="time-card"><span class="time-label">Put Meat on Grill</span><span class="time-value" id="startTimeOut">--:--</span></div>
+      <div class="time-card" id="stallCard" hidden><span class="time-label">Est. Stall / Wrap</span><span class="time-value" id="stallTimeOut">--:--</span></div>
+      <div class="time-card"><span class="time-label">Est. Pull from Grill</span><span class="time-value" id="pullTimeOutClock">--:--</span></div>
+      <div class="time-card full"><span class="time-label">Ready to Serve (After Rest)</span><span class="time-value" id="serveTimeOut">--:--</span></div>
     </div>
-
     <p>Target Internal Temp: <span class="highlight" id="targetTempOut"></span></p>
     <p>Pull from Grill At: <span class="highlight" id="pullTempOut"></span></p>
     <p>Active Cook Duration: <span class="highlight" id="timeOut"></span></p>
     <p>Recommended Rest Time: <span class="highlight" id="restTimeOut"></span></p>
     <p class="note" id="noteOut"></p>
-
+    <p class="note disclaimer"><strong>Estimate only:</strong> Actual cook time varies with meat thickness, starting temperature, grill calibration, wind, and altitude. Use a reliable food thermometer and follow current food-safety guidance; time and color are not safety tests. Keep food-temperature targets and safe handling in mind, especially for vulnerable diners.</p>
     <div class="timer-section">
       <p class="timer-title" id="timerLabel">Countdown Timer</p>
-      <div class="timer-display" id="timerDisplay">00:00:00</div>
+      <div class="timer-display" id="timerDisplay" role="timer" aria-live="off">00:00:00</div>
       <div class="timer-controls">
         <button type="button" class="timer-btn primary" onclick="startPresetTimer('cook')">Start Cook Timer</button>
-        <button type="button" class="timer-btn wrap" id="wrapTimerBtn" style="display:none;" onclick="startPresetTimer('wrap')">Start Wrap Alert</button>
+        <button type="button" class="timer-btn wrap" id="wrapTimerBtn" hidden onclick="startPresetTimer('wrap')">Start Approx. Wrap Alert</button>
         <button type="button" class="timer-btn" onclick="startPresetTimer('rest')">Start Rest Timer</button>
-        <button type="button" class="timer-btn" id="pauseResumeBtn" onclick="togglePauseTimer()">Pause</button>
+        <button type="button" class="timer-btn" id="pauseResumeBtn" onclick="togglePauseTimer()" disabled>Pause</button>
         <button type="button" class="timer-btn" onclick="resetTimer()">Reset</button>
       </div>
       <div class="alarm-row">
-        <label style="margin:0; font-weight:normal; cursor:pointer; display:flex; align-items:center; gap:6px;">
-          <input type="checkbox" id="alarmEnabled" checked>
-          Alarm Chime
-        </label>
-        <button type="button" class="small-btn" style="padding:4px 10px; font-size:0.78rem;" onclick="playChime()">Test Chime</button>
+        <label class="alarm-label" for="alarmEnabled"><input type="checkbox" id="alarmEnabled" checked> Alarm Chime</label>
+        <button type="button" class="small-btn" style="padding:4px 10px;font-size:.78rem" onclick="playChime()">Test Chime</button>
       </div>
     </div>
-  </div>
-</div>
+  </section>
+</main>
 
 <script>
-  var lastCookMinutes = 60;
-  var lastWrapMinutes = 0;
-  var lastRestMinutes = 10;
-  var remainingSeconds = 0;
-  var timerInterval = null;
-  var isPaused = false;
+  "use strict";
+  const LIMITS = { weight: [0.5, 30], grillTemp: [180, 500], outdoorTemp: [-30, 120], thickness: [0.5, 6] };
+  const BEEF = new Set(["beef_steak", "beef_tritip", "beef_primerib"]);
+  const PROFILES = {
+    beef_steak: { target: null, pull: -5, rest: 10, rate: 18, exponent: 1.05, note: "Pull temperature is an estimate; carryover varies. For reverse-sear, smoke at a low temperature, then sear hot. Thickness strongly affects timing." },
+    beef_tritip: { target: null, pull: -5, rest: 15, rate: 24, exponent: 1.1, note: "Rest 15 minutes and slice against the grain; grain direction changes across the roast." },
+    beef_primerib: { target: null, pull: -7, rest: 25, rate: 28, exponent: 1.15, note: "Large roasts can carry over several degrees while resting loosely tented. Verify with a probe thermometer." },
+    beef_brisket: { target: 203, pull: 203, rest: 60, wrap: 0.60, rate: 75, exponent: 1.15, note: "Wrap timing varies; consider wrapping when bark and internal temperature are where you want them, rather than relying on a clock. Rest at least 1 hour." },
+    pork_butt: { target: 203, pull: 203, rest: 45, wrap: 0.60, rate: 80, exponent: 1.15, note: "Cook until probe-tender; the finish temperature is a guide, not a substitute for checking texture. Wrap based on bark and preference." },
+    pork_ribs_baby: { target: 203, pull: 203, rest: 15, wrap: 0.55, rate: 0, exponent: 1.1, note: "Rack thickness and tenderness matter more than weight. Use the bend test and check tenderness between bones; wrap alert is approximate." },
+    pork_ribs_spare: { target: 203, pull: 203, rest: 15, wrap: 0.55, rate: 0, exponent: 1.1, note: "Rack thickness and tenderness matter more than weight. Use the bend test and check tenderness between bones; wrap alert is approximate." },
+    pork_loin: { target: 145, pull: 140, rest: 10, rate: 25, exponent: 1.15, note: "For whole pork cuts, follow current food-safety guidance and allow the recommended rest. Chops, tenderloin, and large loin roasts cook differently." },
+    poultry: { target: 165, pull: 165, rest: 15, rate: 28, exponent: 1.15, note: "Check the thickest parts with a food thermometer. Whole birds and individual pieces have very different timing; thigh meat often benefits from a higher temperature." },
+    salmon: { target: 145, pull: 135, rest: 5, rate: 0, exponent: 1.05, note: "Timing depends primarily on fillet thickness. Follow food-safety advice for seafood; personal doneness preferences may differ." }
+  };
 
-  function onModeChange() {
-    var mode = document.getElementById("scheduleMode").value;
-    var dinnerGroup = document.getElementById("dinnerTimeGroup");
-    if (mode === "end") {
-      dinnerGroup.style.display = "block";
-    } else {
-      dinnerGroup.style.display = "none";
-    }
-    runCalculation();
-  }
+  let lastCookMinutes = 60, lastWrapMinutes = 0, lastRestMinutes = 10;
+  let remainingSeconds = 0, timerInterval = null, isPaused = false, timerEndAt = null, activeTimer = false;
+  let weatherRequestId = 0;
 
+  function $(id) { return document.getElementById(id); }
+  function onModeChange() { $('dinnerTimeGroup').style.display = $('scheduleMode').value === 'end' ? 'block' : 'none'; runCalculation(); }
   function onMeatChange() {
-    var meat = document.getElementById("meat").value;
-    var donenessGroup = document.getElementById("donenessGroup");
-    if (meat === "beef_steak" || meat === "beef_tritip" || meat === "beef_primerib") {
-      donenessGroup.style.display = "block";
-    } else {
-      donenessGroup.style.display = "none";
-    }
+    const meat = $('meat').value;
+    $('donenessGroup').style.display = BEEF.has(meat) ? 'block' : 'none';
+    $('thicknessGroup').style.display = ['beef_steak', 'salmon', 'pork_ribs_baby', 'pork_ribs_spare'].includes(meat) ? 'block' : 'none';
+    $('poultryGroup').style.display = meat === 'poultry' ? 'block' : 'none';
+    $('thicknessGroup').querySelector('label').textContent = meat.indexOf('pork_ribs') === 0 ? 'Rack thickness (thin / average / thick)' : 'Approximate thickness (inches)';
+    if (meat.indexOf('pork_ribs') === 0) {
+      $('thickness').type = 'number'; $('thickness').step = '0.25'; $('thickness').value = '1.5';
+    } else { $('thickness').type = 'number'; $('thickness').step = '0.25'; }
     runCalculation();
   }
-
   function onWeatherModeChange() {
-    var mode = document.getElementById("weatherMode").value;
-    var zipGroup = document.getElementById("zipGroup");
-    var outdoorInput = document.getElementById("outdoorTemp");
-    var status = document.getElementById("weatherStatus");
-
-    if (mode === "zip") {
-      zipGroup.style.display = "block";
-      outdoorInput.disabled = false;
-      status.innerText = "Enter a 5-digit US ZIP code and click Get Temp.";
-    } else if (mode === "gps") {
-      zipGroup.style.display = "none";
-      outdoorInput.disabled = false;
-      fetchWeatherByGPS();
-    } else {
-      zipGroup.style.display = "none";
-      outdoorInput.disabled = false;
-      status.innerText = "Manual mode active. Enter outdoor temperature above.";
-    }
+    const mode = $('weatherMode').value;
+    $('zipGroup').style.display = mode === 'zip' ? 'block' : 'none';
+    $('outdoorTemp').disabled = false;
+    weatherRequestId++;
+    if (mode === 'zip') $('weatherStatus').textContent = 'Enter a 5-digit US ZIP code and click Get Temp.';
+    else if (mode === 'gps') fetchWeatherByGPS();
+    else $('weatherStatus').textContent = 'Manual mode active. Enter outdoor temperature above.';
   }
-
-  function fetchWeatherByZip() {
-    var zip = document.getElementById("zipCode").value.trim();
-    var status = document.getElementById("weatherStatus");
-    if (!/^\d{5}$/.test(zip)) {
-      status.innerText = "Please enter a valid 5-digit US ZIP code.";
-      return;
-    }
-    status.innerText = "Looking up weather for " + zip + "...";
-    fetch("https://api.zippopotam.us/us/" + zip)
-      .then(function(res) {
-        if (!res.ok) throw new Error("ZIP not found");
-        return res.json();
-      })
-      .then(function(data) {
-        var place = data.places[0];
-        var label = place["place name"] + ", " + place["state abbreviation"];
-        return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude + "&longitude=" + place.longitude + "&current_weather=true&temperature_unit=fahrenheit")
-          .then(function(r) { return r.json(); })
-          .then(function(w) {
-            var tempF = Math.round(w.current_weather.temperature);
-            document.getElementById("outdoorTemp").value = tempF;
-            status.innerText = "Live temp for " + label + ": " + tempF + " F";
-            runCalculation();
-          });
-      })
-      .catch(function() {
-        status.innerText = "Could not load weather. Enter temperature manually above.";
-      });
+  function timeoutSignal(ms) {
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), ms);
+    return { signal: controller.signal, clear: () => clearTimeout(id) };
   }
-
-  function fetchWeatherByGPS() {
-    var status = document.getElementById("weatherStatus");
-    if (!navigator.geolocation) {
-      status.innerText = "GPS unavailable. Enter outdoor temperature manually.";
-      return;
-    }
-    status.innerText = "Requesting GPS location...";
-    navigator.geolocation.getCurrentPosition(
-      function(pos) {
-        fetch("https://api.open-meteo.com/v1/forecast?latitude=" + pos.coords.latitude + "&longitude=" + pos.coords.longitude + "&current_weather=true&temperature_unit=fahrenheit")
-          .then(function(r) { return r.json(); })
-          .then(function(w) {
-            var tempF = Math.round(w.current_weather.temperature);
-            document.getElementById("outdoorTemp").value = tempF;
-            status.innerText = "Live GPS temp: " + tempF + " F";
-            runCalculation();
-          })
-          .catch(function() {
-            status.innerText = "Weather lookup failed. Enter temperature manually.";
-          });
-      },
-      function() {
-        status.innerText = "GPS blocked on local file. Enter temperature manually or use ZIP.";
-      }
-    );
-  }
-
-  function formatDuration(mins) {
-    var m = Math.max(1, Math.round(mins));
-    var hrs = Math.floor(m / 60);
-    var rem = m % 60;
-    if (hrs === 0) return rem + " mins";
-    return hrs + " hr" + (hrs > 1 ? "s " : " ") + rem + " mins";
-  }
-
-  function formatClock(dateObj) {
-    var hours = dateObj.getHours();
-    var mins = dateObj.getMinutes();
-    var ampm = hours >= 12 ? "PM" : "AM";
-    var h12 = hours % 12;
-    if (h12 === 0) h12 = 12;
-    var mStr = mins < 10 ? "0" + mins : "" + mins;
-    return h12 + ":" + mStr + " " + ampm;
-  }
-
-  function addMins(baseDate, mins) {
-    return new Date(baseDate.getTime() + Math.round(mins) * 60000);
-  }
-
-  function runCalculation() {
-    var meat = document.getElementById("meat").value;
-    var weight = parseFloat(document.getElementById("weight").value);
-    var grillTemp = parseFloat(document.getElementById("grillTemp").value);
-    var outdoorTemp = parseFloat(document.getElementById("outdoorTemp").value);
-
-    if (isNaN(weight) || weight <= 0) weight = 3;
-    if (isNaN(grillTemp) || grillTemp <= 0) grillTemp = 225;
-    if (isNaN(outdoorTemp)) outdoorTemp = 65;
-
-    var targetTemp = 165;
-    var pullTemp = 160;
-    var restMinutes = 10;
-    var wrapFraction = 0;
-    var note = "";
-    var totalMinutes = 60;
-
-    if (meat === "beef_steak") {
-      targetTemp = parseInt(document.getElementById("doneness").value, 10);
-      pullTemp = targetTemp - 5;
-      restMinutes = 10;
-      var baseSteak = 18 + ((targetTemp - 125) * 0.35);
-      totalMinutes = Math.max(15, weight * baseSteak) * Math.pow(225 / grillTemp, 1.05);
-      note = "Pull 5 F early for carryover heat while resting. For reverse-sear, smoke at 225 F then sear at 500 F+.";
-    } else if (meat === "beef_tritip") {
-      targetTemp = parseInt(document.getElementById("doneness").value, 10);
-      pullTemp = targetTemp - 5;
-      restMinutes = 15;
-      var baseTri = 24 + ((targetTemp - 125) * 0.35);
-      totalMinutes = weight * baseTri * Math.pow(225 / grillTemp, 1.1);
-      note = "Rest 15 minutes and slice against the grain. Tri-tip grain changes direction halfway through.";
-    } else if (meat === "beef_primerib") {
-      targetTemp = parseInt(document.getElementById("doneness").value, 10);
-      pullTemp = targetTemp - 7;
-      restMinutes = 25;
-      var basePrime = 28 + ((targetTemp - 125) * 0.35);
-      totalMinutes = weight * basePrime * Math.pow(225 / grillTemp, 1.15);
-      note = "Large roasts carry over 5-8 F while resting tented loosely in foil for 20-30 minutes.";
-    } else if (meat === "beef_brisket") {
-      targetTemp = 203;
-      pullTemp = 203;
-      restMinutes = 60;
-      wrapFraction = 0.60;
-      totalMinutes = weight * 75 * Math.pow(225 / grillTemp, 1.15);
-      note = "Wrap in butcher paper around 165 F internal to push through the stall. Rest at least 1 hour before slicing.";
-    } else if (meat === "pork_butt") {
-      targetTemp = 203;
-      pullTemp = 203;
-      restMinutes = 45;
-      wrapFraction = 0.60;
-      totalMinutes = weight * 80 * Math.pow(225 / grillTemp, 1.15);
-      note = "Cook until probe-tender (200-205 F). Wrap in foil or butcher paper around 165 F internal.";
-    } else if (meat === "pork_ribs_baby") {
-      targetTemp = 203;
-      pullTemp = 203;
-      restMinutes = 15;
-      wrapFraction = 0.55;
-      totalMinutes = (240 + Math.max(0, weight - 2.5) * 20) * Math.pow(225 / grillTemp, 1.1);
-      note = "Rib timing depends on thickness rather than total weight. Look for the bend test or 200-205 F between bones.";
-    } else if (meat === "pork_ribs_spare") {
-      targetTemp = 203;
-      pullTemp = 203;
-      restMinutes = 15;
-      wrapFraction = 0.55;
-      totalMinutes = (300 + Math.max(0, weight - 3.5) * 20) * Math.pow(225 / grillTemp, 1.1);
-      note = "Spare ribs take about 5 hours at 225 F. Wrap around the 2.5 to 3 hour mark for extra tenderness.";
-    } else if (meat === "pork_loin") {
-      targetTemp = 145;
-      pullTemp = 140;
-      restMinutes = 10;
-      totalMinutes = weight * 25 * Math.pow(225 / grillTemp, 1.15);
-      note = "USDA safe minimum for whole pork cuts is 145 F after a 10-minute rest.";
-    } else if (meat === "poultry") {
-      targetTemp = 165;
-      pullTemp = 162;
-      restMinutes = 15;
-      totalMinutes = weight * 28 * Math.pow(225 / grillTemp, 1.15);
-      note = "Check thickest part of breast (165 F) and thigh (175 F+). Higher grill temps (325 F+) yield crispier skin.";
-    } else if (meat === "salmon") {
-      targetTemp = 135;
-      pullTemp = 130;
-      restMinutes = 5;
-      totalMinutes = (35 + Math.max(0, weight - 1.5) * 10) * Math.pow(225 / grillTemp, 1.05);
-      note = "Salmon cooks by fillet thickness. Pull at 125-130 F for moist medium, or 145 F for well done.";
-    }
-
-    if (outdoorTemp < 60) {
-      totalMinutes = totalMinutes * (1 + ((60 - outdoorTemp) * 0.002));
-    }
-
-    var minCook = Math.round(totalMinutes * 0.9);
-    var maxCook = Math.round(totalMinutes * 1.1);
-    var avgCook = Math.round(totalMinutes);
-
-    lastCookMinutes = avgCook;
-    lastRestMinutes = restMinutes;
-    lastWrapMinutes = wrapFraction > 0 ? Math.round(avgCook * wrapFraction) : 0;
-
-    var mode = document.getElementById("scheduleMode").value;
-    var now = new Date();
-    var startMinDate, startMaxDate, pullMinDate, pullMaxDate, serveMinDate, serveMaxDate;
-
-    if (mode === "now") {
-      startMinDate = now;
-      startMaxDate = now;
-      pullMinDate = addMins(now, minCook);
-      pullMaxDate = addMins(now, maxCook);
-      serveMinDate = addMins(pullMinDate, restMinutes);
-      serveMaxDate = addMins(pullMaxDate, restMinutes);
-
-      document.getElementById("startTimeOut").innerText = "Now (" + formatClock(now) + ")";
-      document.getElementById("pullTimeOutClock").innerText = formatClock(pullMinDate) + " - " + formatClock(pullMaxDate);
-      document.getElementById("serveTimeOut").innerText = formatClock(serveMinDate) + " - " + formatClock(serveMaxDate);
-    } else {
-      var timeVal = document.getElementById("dinnerTime").value || "18:30";
-      var parts = timeVal.split(":");
-      var targetDinner = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(parts[0], 10), parseInt(parts[1], 10), 0);
-      if (targetDinner.getTime() < now.getTime() - 3600000) {
-        targetDinner.setDate(targetDinner.getDate() + 1);
-      }
-
-      pullMinDate = addMins(targetDinner, -restMinutes);
-      pullMaxDate = pullMinDate;
-      startMinDate = addMins(pullMinDate, -maxCook);
-      startMaxDate = addMins(pullMinDate, -minCook);
-
-      document.getElementById("startTimeOut").innerText = formatClock(startMinDate) + " - " + formatClock(startMaxDate);
-      document.getElementById("pullTimeOutClock").innerText = "Around " + formatClock(pullMinDate);
-      document.getElementById("serveTimeOut").innerText = formatClock(targetDinner);
-    }
-
-    var stallCard = document.getElementById("stallCard");
-    var wrapBtn = document.getElementById("wrapTimerBtn");
-    if (lastWrapMinutes > 0) {
-      var stallClock = addMins(startMinDate, lastWrapMinutes);
-      document.getElementById("stallTimeOut").innerText = "Around " + formatClock(stallClock);
-      stallCard.style.display = "block";
-      wrapBtn.style.display = "inline-block";
-    } else {
-      stallCard.style.display = "none";
-      wrapBtn.style.display = "none";
-    }
-
-    document.getElementById("targetTempOut").innerText = targetTemp + " F";
-    document.getElementById("pullTempOut").innerText = pullTemp + " F";
-    document.getElementById("timeOut").innerText = formatDuration(minCook) + " - " + formatDuration(maxCook);
-    document.getElementById("restTimeOut").innerText = restMinutes + " mins";
-    document.getElementById("noteOut").innerText = note;
-
-    if (!timerInterval && remainingSeconds === 0) {
-      remainingSeconds = avgCook * 60;
-      document.getElementById("timerLabel").innerText = "Cook Timer Ready (" + formatDuration(avgCook) + ")";
-      renderTimerDisplay();
-    }
-  }
-
-  function renderTimerDisplay() {
-    var hrs = Math.floor(remainingSeconds / 3600);
-    var mins = Math.floor((remainingSeconds % 3600) / 60);
-    var secs = remainingSeconds % 60;
-    var hStr = hrs < 10 ? "0" + hrs : "" + hrs;
-    var mStr = mins < 10 ? "0" + mins : "" + mins;
-    var sStr = secs < 10 ? "0" + secs : "" + secs;
-    document.getElementById("timerDisplay").innerText = hStr + ":" + mStr + ":" + sStr;
-  }
-
-  function startPresetTimer(type) {
-    clearInterval(timerInterval);
-    isPaused = false;
-    document.getElementById("pauseResumeBtn").innerText = "Pause";
-
-    if (type === "cook") {
-      remainingSeconds = lastCookMinutes * 60;
-      document.getElementById("timerLabel").innerText = "Active Cook Countdown";
-    } else if (type === "wrap") {
-      remainingSeconds = lastWrapMinutes * 60;
-      document.getElementById("timerLabel").innerText = "Stall / Wrap Alert Countdown";
-    } else {
-      remainingSeconds = lastRestMinutes * 60;
-      document.getElementById("timerLabel").innerText = "Meat Rest Countdown";
-    }
-
-    renderTimerDisplay();
-    timerInterval = setInterval(tickTimer, 1000);
-  }
-
-  function tickTimer() {
-    if (isPaused) return;
-    if (remainingSeconds > 0) {
-      remainingSeconds--;
-      renderTimerDisplay();
-    } else {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      document.getElementById("timerLabel").innerText = "TIME IS UP! Check your recteq!";
-      if (document.getElementById("alarmEnabled").checked) {
-        playChime();
-      }
-    }
-  }
-
-  function togglePauseTimer() {
-    if (!timerInterval && remainingSeconds === 0) return;
-    isPaused = !isPaused;
-    document.getElementById("pauseResumeBtn").innerText = isPaused ? "Resume" : "Pause";
-  }
-
-  function resetTimer() {
-    clearInterval(timerInterval);
-    timerInterval = null;
-    isPaused = false;
-    remainingSeconds = 0;
-    document.getElementById("pauseResumeBtn").innerText = "Pause";
-    document.getElementById("timerLabel").innerText = "Countdown Timer";
-    renderTimerDisplay();
-  }
-
-  function playChime() {
+  async function fetchJson(url, timeoutMs) {
+    const timeout = timeoutSignal(timeoutMs || 8000);
     try {
-      var AudioCtx = window.AudioContext || window.webkitAudioContext;
-      var ctx = new AudioCtx();
-      var notes = [523.25, 659.25, 783.99];
-      for (var i = 0; i < notes.length; i++) {
-        (function(index) {
-          var osc = ctx.createOscillator();
-          var gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = notes[index];
-          gain.gain.setValueAtTime(0.25, ctx.currentTime + index * 0.22);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + index * 0.22 + 0.45);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + index * 0.22);
-          osc.stop(ctx.currentTime + index * 0.22 + 0.45);
-        })(i);
-      }
-    } catch (e) {}
+      const response = await fetch(url, { signal: timeout.signal });
+      if (!response.ok) throw new Error('Request failed');
+      return await response.json();
+    } finally { timeout.clear(); }
   }
-
-  runCalculation();
+  function weatherValue(data) {
+    const value = data && data.current_weather && Number(data.current_weather.temperature);
+    if (!Number.isFinite(value)) throw new Error('Weather value unavailable');
+    return Math.round(value);
+  }
+  function setWeatherResult(temp, label, requestId) {
+    if (requestId !== weatherRequestId || $('weatherMode').value === 'manual') return;
+    $('outdoorTemp').value = temp;
+    $('weatherStatus').textContent = label + ': ' + temp + ' F';
+    runCalculation();
+  }
+  async function fetchWeatherByZip() {
+    const zip = $('zipCode').value.trim(), status = $('weatherStatus'), button = $('zipButton');
+    const requestId = ++weatherRequestId;
+    if (!/^\d{5}$/.test(zip)) { status.textContent = 'Please enter a valid 5-digit US ZIP code.'; return; }
+    button.disabled = true; status.textContent = 'Looking up weather for ' + zip + '...';
+    try {
+      const location = await fetchJson('https://api.zippopotam.us/us/' + encodeURIComponent(zip));
+      if (!location.places || !location.places.length) throw new Error('ZIP not found');
+      const place = location.places[0];
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(place.latitude) + '&longitude=' + encodeURIComponent(place.longitude) + '&current_weather=true&temperature_unit=fahrenheit';
+      const weather = await fetchJson(url);
+      setWeatherResult(weatherValue(weather), 'Live temp for ' + place['place name'] + ', ' + place['state abbreviation'], requestId);
+    } catch (error) {
+      if (requestId === weatherRequestId) status.textContent = error.name === 'AbortError' ? 'Weather lookup timed out. Enter temperature manually.' : 'Could not load weather. Enter temperature manually above.';
+    } finally { button.disabled = false; }
+  }
+  function fetchWeatherByGPS() {
+    const status = $('weatherStatus'), requestId = ++weatherRequestId;
+    if (!navigator.geolocation) { status.textContent = 'Location is unavailable. Enter outdoor temperature manually.'; return; }
+    if (!window.isSecureContext && location.hostname !== 'localhost') { status.textContent = 'Location requires HTTPS. Enter temperature manually or use ZIP.'; return; }
+    status.textContent = 'Requesting location permission...';
+    navigator.geolocation.getCurrentPosition(async function(pos) {
+      if (requestId !== weatherRequestId || $('weatherMode').value !== 'gps') return;
+      status.textContent = 'Loading local weather...';
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(pos.coords.latitude) + '&longitude=' + encodeURIComponent(pos.coords.longitude) + '&current_weather=true&temperature_unit=fahrenheit';
+        const weather = await fetchJson(url);
+        setWeatherResult(weatherValue(weather), 'Live GPS temp', requestId);
+      } catch (error) {
+        if (requestId === weatherRequestId) status.textContent = 'Weather lookup failed. Enter temperature manually.';
+      }
+    }, function(error) {
+      if (requestId !== weatherRequestId) return;
+      status.textContent = error.code === 1 ? 'Location permission denied. Enter temperature manually or use ZIP.' : 'Could not get location. Enter temperature manually or use ZIP.';
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+  }
+  function formatDuration(mins) {
+    const m = Math.max(1, Math.round(mins)), hrs = Math.floor(m / 60), rem = m % 60;
+    if (!hrs) return rem + ' mins';
+    return hrs + ' hr' + (hrs > 1 ? 's ' : ' ') + rem + ' mins';
+  }
+  function formatClock(date) {
+    return new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(date);
+  }
+  function addMins(date, mins) { return new Date(date.getTime() + Math.round(mins) * 60000); }
+  function validateInput(id, label) {
+    const input = $(id), value = input.value.trim(), number = Number(value), [min, max] = LIMITS[id];
+    const valid = value !== '' && Number.isFinite(number) && number >= min && number <= max;
+    input.setCustomValidity(valid ? '' : label + ' must be between ' + min + ' and ' + max + '.');
+    return valid ? number : null;
+  }
+  function getCookMinutes(meat, weight, grillTemp, outdoorTemp, targetTemp, thickness) {
+    const profile = PROFILES[meat];
+    let minutes;
+    const tempFactor = Math.pow(225 / grillTemp, profile.exponent);
+    if (meat === 'beef_steak') {
+      const base = profile.rate + (targetTemp - 125) * 0.35;
+      minutes = Math.max(15, (weight * base) * (thickness / 1.5)) * tempFactor;
+    } else if (meat === 'beef_tritip' || meat === 'beef_primerib') {
+      const base = profile.rate + (targetTemp - 125) * 0.35;
+      minutes = weight * base * tempFactor;
+    } else if (meat === 'pork_ribs_baby' || meat === 'pork_ribs_spare') {
+      const base = meat === 'pork_ribs_baby' ? 240 : 300;
+      const baselineWeight = meat === 'pork_ribs_baby' ? 2.5 : 3.5;
+      const thicknessFactor = Math.max(0.8, Math.min(1.35, thickness / 1.5));
+      minutes = (base + Math.max(0, weight - baselineWeight) * 20) * thicknessFactor * tempFactor;
+    } else if (meat === 'poultry') {
+      const cut = $('poultryType').value;
+      const rate = cut === 'whole_turkey' ? 18 : (cut === 'whole_chicken' ? 22 : profile.rate);
+      minutes = weight * rate * tempFactor;
+    } else if (meat === 'salmon') {
+      minutes = (35 + Math.max(0, weight - 1.5) * 10) * Math.max(0.75, thickness / 1.25) * tempFactor;
+    } else {
+      minutes = weight * profile.rate * tempFactor;
+    }
+    // This small weather allowance is a planning heuristic only, not a physical grill model.
+    if (outdoorTemp < 60) minutes *= 1 + Math.min(0.12, (60 - outdoorTemp) * 0.002);
+    return Math.max(5, minutes);
+  }
+  function renderSchedule(minCook, maxCook, restMinutes, wrapMinutes) {
+    const now = new Date(), mode = $('scheduleMode').value;
+    let startDate, pullDate, targetDinner;
+    if (mode === 'now') {
+      startDate = now;
+      const pullMin = addMins(now, minCook), pullMax = addMins(now, maxCook);
+      $('startTimeOut').textContent = 'Now (' + formatClock(now) + ')';
+      $('pullTimeOutClock').textContent = formatClock(pullMin) + ' – ' + formatClock(pullMax);
+      $('serveTimeOut').textContent = formatClock(addMins(pullMin, restMinutes)) + ' – ' + formatClock(addMins(pullMax, restMinutes));
+    } else {
+      const timeVal = $('dinnerTime').value || '18:30';
+      const parts = timeVal.split(':').map(Number);
+      targetDinner = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parts[0], parts[1], 0, 0);
+      if (targetDinner.getTime() <= now.getTime()) targetDinner.setDate(targetDinner.getDate() + 1);
+      pullDate = addMins(targetDinner, -restMinutes);
+      startDate = addMins(pullDate, -maxCook);
+      const latestStart = addMins(pullDate, -minCook);
+      $('startTimeOut').textContent = formatClock(startDate) + ' – ' + formatClock(latestStart);
+      $('pullTimeOutClock').textContent = 'Around ' + formatClock(pullDate);
+      $('serveTimeOut').textContent = formatClock(targetDinner);
+    }
+    if (wrapMinutes > 0) {
+      $('stallTimeOut').textContent = 'Around ' + formatClock(addMins(startDate, wrapMinutes));
+      $('stallCard').hidden = false; $('wrapTimerBtn').hidden = false;
+    } else { $('stallCard').hidden = true; $('wrapTimerBtn').hidden = true; }
+  }
+  function runCalculation() {
+    const weight = validateInput('weight', 'Weight');
+    const grillTemp = validateInput('grillTemp', 'Grill temperature');
+    const outdoorTemp = validateInput('outdoorTemp', 'Outdoor temperature');
+    const thickness = validateInput('thickness', 'Thickness');
+    const valid = weight !== null && grillTemp !== null && outdoorTemp !== null && (!$('thicknessGroup').style.display || $('thicknessGroup').style.display === 'none' || thickness !== null);
+    $('calculateButton').disabled = !valid;
+    if (!valid) {
+      $('noteOut').textContent = 'Correct the highlighted values to see an estimate. Values must be within the ranges shown on the inputs.';
+      return;
+    }
+    const meat = $('meat').value, profile = PROFILES[meat];
+    const targetTemp = BEEF.has(meat) ? Number($('doneness').value) : profile.target;
+    const pullTemp = profile.pull < 0 ? targetTemp + profile.pull : profile.pull;
+    const totalMinutes = getCookMinutes(meat, weight, grillTemp, outdoorTemp, targetTemp, thickness || 1.5);
+    const minCook = Math.max(1, Math.round(totalMinutes * 0.9));
+    const maxCook = Math.max(minCook, Math.round(totalMinutes * 1.1));
+    const avgCook = Math.max(1, Math.round(totalMinutes));
+    lastCookMinutes = avgCook; lastRestMinutes = profile.rest;
+    lastWrapMinutes = profile.wrap ? Math.round(avgCook * profile.wrap) : 0;
+    renderSchedule(minCook, maxCook, profile.rest, lastWrapMinutes);
+    $('targetTempOut').textContent = targetTemp + ' F';
+    $('pullTempOut').textContent = pullTemp + ' F';
+    $('timeOut').textContent = formatDuration(minCook) + ' – ' + formatDuration(maxCook);
+    $('restTimeOut').textContent = profile.rest + ' mins';
+    $('noteOut').textContent = profile.note + (lastWrapMinutes ? ' Wrap alert is a rough fraction of the estimated cook; it is not a prediction of the stall.' : '');
+    if (!activeTimer) {
+      remainingSeconds = avgCook * 60;
+      $('timerLabel').textContent = 'Cook Timer Ready (' + formatDuration(avgCook) + ')';
+      renderTimerDisplay();
+    }
+  }
+  function renderTimerDisplay() {
+    const hrs = Math.floor(remainingSeconds / 3600), mins = Math.floor((remainingSeconds % 3600) / 60), secs = remainingSeconds % 60;
+    $('timerDisplay').textContent = [hrs, mins, secs].map(value => String(value).padStart(2, '0')).join(':');
+  }
+  function startPresetTimer(type) {
+    clearInterval(timerInterval); isPaused = false; activeTimer = true;
+    remainingSeconds = type === 'cook' ? lastCookMinutes * 60 : (type === 'wrap' ? lastWrapMinutes * 60 : lastRestMinutes * 60);
+    const labels = { cook: 'Active Cook Countdown', wrap: 'Approximate Stall / Wrap Alert Countdown', rest: 'Meat Rest Countdown' };
+    $('timerLabel').textContent = labels[type]; $('pauseResumeBtn').textContent = 'Pause'; $('pauseResumeBtn').disabled = false;
+    if (remainingSeconds <= 0) { finishTimer(); return; }
+    timerEndAt = Date.now() + remainingSeconds * 1000;
+    renderTimerDisplay(); timerInterval = setInterval(tickTimer, 250);
+  }
+  function tickTimer() {
+    if (isPaused || !timerEndAt) return;
+    remainingSeconds = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
+    renderTimerDisplay();
+    if (remainingSeconds === 0) finishTimer();
+  }
+  function finishTimer() {
+    clearInterval(timerInterval); timerInterval = null; timerEndAt = null; isPaused = false; activeTimer = false;
+    $('pauseResumeBtn').disabled = true; $('pauseResumeBtn').textContent = 'Pause';
+    $('timerLabel').textContent = 'TIME IS UP! Check your recteq!';
+    if ($('alarmEnabled').checked) playChime();
+  }
+  function togglePauseTimer() {
+    if (!activeTimer) return;
+    if (!isPaused) {
+      remainingSeconds = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
+      timerEndAt = null; isPaused = true; $('pauseResumeBtn').textContent = 'Resume'; renderTimerDisplay();
+    } else {
+      isPaused = false; timerEndAt = Date.now() + remainingSeconds * 1000; $('pauseResumeBtn').textContent = 'Pause';
+    }
+  }
+  function resetTimer() {
+    clearInterval(timerInterval); timerInterval = null; timerEndAt = null; isPaused = false; activeTimer = false;
+    remainingSeconds = 0; $('pauseResumeBtn').disabled = true; $('pauseResumeBtn').textContent = 'Pause';
+    $('timerLabel').textContent = 'Countdown Timer'; renderTimerDisplay();
+  }
+  async function playChime() {
+    let ctx;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      ctx = new AudioContextClass();
+      if (ctx.state === 'suspended') await ctx.resume();
+      [523.25, 659.25, 783.99].forEach((frequency, index) => {
+        const start = ctx.currentTime + index * 0.22, osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.value = frequency;
+        gain.gain.setValueAtTime(0.25, start); gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(start); osc.stop(start + 0.45);
+      });
+      setTimeout(() => ctx.close().catch(() => {}), 1200);
+    } catch (error) { if (ctx && ctx.state !== 'closed') ctx.close().catch(() => {}); }
+  }
+  onMeatChange();
 </script>
-
 </body>
 </html>
