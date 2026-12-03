@@ -592,10 +592,11 @@
     $("restTimerSub").textContent = "Start when you pull the meat off the grill.";
     renderReadings();
     showPage("cook");
-    history.pushState({ cook: true }, "", "#active-cook");
-    tick();
     clearInterval(tickId);
     tickId = setInterval(tick, 250);
+    lastChartDraw = 0;
+    tick();
+    safeHistory("pushState", { cook: true }, "#active-cook");
   }
 
   function elapsedSeconds() {
@@ -607,6 +608,12 @@
     if (!r) return null;
     if (r.endsAt === null) return r.remaining;
     return Math.max(0, (r.endsAt - Date.now()) / 1000);
+  }
+
+  // Some viewers (sandboxed previews, embedded browsers) block history/URL changes.
+  // Never let that stop the cook from running.
+  function safeHistory(method, state, hash) {
+    try { history[method](state, "", hash); } catch (err) { /* history unavailable; ignore */ }
   }
 
   let lastChartDraw = 0;
@@ -838,10 +845,10 @@
   window.addEventListener("beforeunload", ev => { if (session) { ev.preventDefault(); ev.returnValue = ""; } });
   window.addEventListener("popstate", () => {
     if (!session) { showPage("setup"); return; }
-    if (endCook(true)) history.replaceState({ setup: true }, "", "#setup");
-    else history.pushState({ cook: true }, "", "#active-cook");
+    if (endCook(true)) safeHistory("replaceState", { setup: true }, "#setup");
+    else safeHistory("pushState", { cook: true }, "#active-cook");
   });
-  history.replaceState({ setup: true }, "", "#setup");
+  safeHistory("replaceState", { setup: true }, "#setup");
 
   showPage("setup");
   runCalculation();
