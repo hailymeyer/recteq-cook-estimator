@@ -1,79 +1,850 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#18181b">
-<title>recteq Cook Estimator</title>
-<style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#18181b;color:#f4f4f5;max-width:620px;margin:20px auto;padding:14px}.card{background:#27272a;padding:22px;border-radius:12px;box-shadow:0 4px 14px #0007;border-top:4px solid #dc2626}.brand-header{text-align:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #3f3f46}.brand-header h1{font-size:1.55rem;margin:0 0 4px}.brand-header p{color:#a1a1aa;margin:0;font-size:.82rem;letter-spacing:1px;text-transform:uppercase}.page-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 20px}.page-nav label{grid-column:1/-1;margin:0;color:#a1a1aa;font-size:.85rem}label{display:block;margin-top:14px;font-weight:600;font-size:.9rem;color:#d4d4d8}select,input{width:100%;padding:10px;margin-top:6px;border-radius:6px;border:1px solid #3f3f46;background:#18181b;color:#fff;font:inherit}input:disabled{opacity:.6}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}button:disabled{opacity:.6;cursor:not-allowed}.conditional{display:none}.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.hint,.note{font-size:.82rem;color:#a1a1aa;line-height:1.45}.hint{margin:6px 0}.zip-row{display:flex;gap:8px;align-items:end}.zip-row input{min-width:0}.zip-row button{white-space:nowrap}.small-btn,.timer-actions button,.secondary-btn{background:#3f3f46;color:#f4f4f5;border:0;border-radius:6px;padding:10px 12px;font-weight:600;cursor:pointer;min-height:42px}.status-text{font-size:.8rem;color:#a1a1aa;margin-top:6px;min-height:1.1em}.calc-btn,.begin-btn{width:100%;margin-top:18px;padding:13px;background:#dc2626;color:white;border:0;border-radius:6px;font-size:1rem;font-weight:bold;cursor:pointer}.calc-btn:hover,.begin-btn:hover{background:#b91c1c}.results,.panel{margin-top:18px;padding:16px;background:#18181b;border-radius:8px;border-left:4px solid #ef4444}.results[hidden],.page[hidden]{display:none}.results h3,.panel h3{margin:0 0 10px}.result-grid,.timer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result-card,.timer-card{background:#27272a;padding:12px;border-radius:7px;border:1px solid #3f3f46}.eyebrow{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.8px;color:#a1a1aa}.result-card strong{display:block;color:#f87171;font-size:1.05rem;margin-top:5px;overflow-wrap:anywhere}.results p{font-size:.9rem;margin:10px 0}.alert{padding:12px;border:1px solid #b45309;background:#451a03;color:#fed7aa;border-radius:7px;line-height:1.45;margin:12px 0}.timer-display{font-size:2rem;font-weight:bold;font-variant-numeric:tabular-nums;margin-top:6px}.timer-actions{display:flex;gap:8px;margin-top:12px}.timer-actions button{flex:1}.timer-actions .primary{background:#dc2626}.probe-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}.probe-row label{margin-top:8px}.chart-wrap{background:#27272a;border:1px solid #3f3f46;border-radius:8px;padding:8px;margin-top:12px}#temperatureChart{display:block;width:100%;height:auto}.reading-list{list-style:none;padding:0;margin:8px 0 0;color:#d4d4d8;font-size:.84rem}.reading-list li{padding:6px 0;border-top:1px solid #3f3f46}.secondary-btn{width:100%;margin-top:14px}.error{color:#fca5a5}@media(max-width:440px){body{margin:0 auto;padding:8px}.card{padding:16px}.setup-grid,.result-grid,.timer-grid{grid-template-columns:1fr}.full{grid-column:auto}.probe-row{grid-template-columns:1fr 1fr}.probe-row button{grid-column:1/-1}.zip-row{flex-direction:column;align-items:stretch}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18181b">
+  <title>recteq Cook Estimator</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #18181b; color: #f4f4f5; max-width: 620px; margin: 20px auto; padding: 14px; }
+    .card { background: #27272a; padding: 22px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.45); border-top: 4px solid #dc2626; }
+    .brand-header { text-align: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #3f3f46; }
+    .brand-logo { max-width: 210px; height: auto; display: block; margin: 0 auto 4px; }
+    .brand-subtitle { font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase; color: #a1a1aa; font-weight: 700; margin: 0; }
+    h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    h3 { margin: 0 0 10px; font-size: 1.05rem; }
+    .page-nav { display: grid; gap: 6px; margin: 12px 0 18px; }
+    .page-nav label { margin: 0; color: #a1a1aa; font-size: .85rem; }
+    label { display: block; margin-top: 14px; font-weight: 600; font-size: .9rem; color: #d4d4d8; }
+    select, input[type="number"], input[type="text"], input[type="time"] { width: 100%; padding: 10px; margin-top: 6px; border-radius: 6px; border: 1px solid #3f3f46; background: #18181b; color: #fff; font: inherit; }
+    input:disabled { opacity: .6; cursor: not-allowed; }
+    input:invalid { border-color: #f87171; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .conditional { display: none; }
+    .schedule-box, .probe-box { background: #18181b; border: 1px solid #3f3f46; border-radius: 8px; padding: 12px; margin-top: 10px; }
+    .schedule-box label:first-child { margin-top: 0; }
+    .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+    .full { grid-column: 1 / -1; }
+    .hint, .note { font-size: .82rem; color: #a1a1aa; line-height: 1.45; }
+    .hint { margin: 6px 0; }
+    .status-text { font-size: .8rem; color: #a1a1aa; margin-top: 6px; min-height: 1.1em; }
+    .zip-row { display: flex; gap: 8px; margin-top: 6px; }
+    .zip-row input { margin-top: 0; flex: 1; min-width: 0; }
+    .small-btn, .timer-btn, .secondary-btn { background: #3f3f46; color: #f4f4f5; border: none; padding: 8px 14px; border-radius: 6px; font-size: .88rem; font-weight: 600; cursor: pointer; min-height: 42px; }
+    .small-btn:hover, .timer-btn:hover, .secondary-btn:hover { background: #52525b; }
+    .grill-temp-control { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; margin-top: 6px; }
+    input[type="range"] { width: 100%; height: 42px; margin: 0; accent-color: #dc2626; cursor: pointer; }
+    .grill-temp-value { min-width: 5.5ch; color: #f87171; font-weight: bold; text-align: right; font-size: 1.05rem; }
+    .calc-btn, .begin-btn { width: 100%; margin-top: 18px; padding: 14px; background: #dc2626; color: #fff; border: none; border-radius: 6px; font-size: 1.05rem; font-weight: bold; cursor: pointer; }
+    .calc-btn:hover, .begin-btn:hover { background: #b91c1c; }
+    .results, .panel { margin-top: 18px; padding: 16px; background: #18181b; border-radius: 8px; border-left: 4px solid #ef4444; }
+    .results[hidden], .page[hidden] { display: none; }
+    .timeline-grid, .timer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .time-card, .timer-card { background: #27272a; padding: 10px 12px; border-radius: 6px; border: 1px solid #3f3f46; min-width: 0; }
+    .time-card.full { grid-column: 1 / -1; border-color: #dc2626; }
+    .time-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .8px; color: #a1a1aa; display: block; margin-bottom: 4px; }
+    .time-value { font-size: 1.05rem; font-weight: bold; color: #f87171; overflow-wrap: anywhere; }
+    .results p { margin: 7px 0; font-size: .95rem; }
+    .highlight { color: #f87171; font-weight: bold; }
+    .note { margin-top: 12px; }
+    .disclaimer { border-top: 1px solid #3f3f46; padding-top: 10px; }
+    .alert { padding: 12px; border: 1px solid #b45309; background: #451a03; color: #fed7aa; border-radius: 7px; line-height: 1.45; margin: 12px 0; font-size: .9rem; }
+    .timer-display { font-size: 2rem; font-weight: bold; font-variant-numeric: tabular-nums; margin-top: 6px; }
+    .timer-display.done { color: #fbbf24; }
+    .timer-sub { font-size: .78rem; color: #a1a1aa; margin-top: 4px; min-height: 1em; }
+    .timer-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .timer-controls button { flex: 1 1 auto; }
+    .timer-btn.primary { background: #dc2626; color: #fff; }
+    .timer-btn.primary:hover { background: #b91c1c; }
+    .alarm-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: .85rem; color: #d4d4d8; flex-wrap: wrap; }
+    .alarm-label { margin: 0; font-weight: normal; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .probe-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }
+    .probe-row label { margin-top: 8px; }
+    .chart-wrap { background: #27272a; border: 1px solid #3f3f46; border-radius: 8px; padding: 8px; margin-top: 12px; }
+    #temperatureChart { display: block; width: 100%; height: auto; }
+    .chart-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; color: #d4d4d8; font-size: .78rem; margin-top: 8px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-line { display: inline-block; width: 20px; border-top: 3px solid #f87171; }
+    .legend-line.probe-one { border-color: #60a5fa; }
+    .legend-line.probe-two { border-color: #34d399; }
+    .legend-line.now { border-top: 2px dashed #a1a1aa; }
+    .reading-list { list-style: none; padding: 0; margin: 8px 0 0; color: #d4d4d8; font-size: .84rem; }
+    .reading-list li { padding: 6px 0; border-top: 1px solid #3f3f46; }
+    .secondary-btn { width: 100%; margin-top: 14px; }
+    @media (max-width: 440px) {
+      body { margin: 0 auto; padding: 8px; }
+      .card { padding: 16px; }
+      .setup-grid, .timeline-grid, .timer-grid { grid-template-columns: 1fr; }
+      .full, .time-card.full { grid-column: auto; }
+      .zip-row { flex-direction: column; }
+      .probe-row { grid-template-columns: 1fr 1fr; }
+      .probe-row button { grid-column: 1 / -1; }
+      .timer-display { font-size: 1.8rem; }
+    }
+  </style>
 </head>
 <body>
 <main class="card">
-<header class="brand-header"><h1>recteq Cook Estimator</h1><p>Cook &amp; Dinner Schedule Planner</p></header>
-<div class="page-nav"><label for="pageSelector">Choose a page</label><select id="pageSelector" aria-label="Choose a page"><option value="setup">Cook Setup</option><option value="cook">Active Cook</option></select></div>
-<section id="setupPage" class="page" aria-labelledby="setupHeading">
-<h2 id="setupHeading">Cook Setup</h2><p class="hint">Enter your cook details, then calculate an estimated schedule before starting.</p>
-<div class="setup-grid">
-<div class="full"><label for="scheduleMode">Planning mode</label><select id="scheduleMode"><option value="now">Start now — estimate when it will be ready</option><option value="end">End by dinner time — estimate when to start</option></select></div>
-<div id="dinnerGroup" class="full conditional"><label for="dinnerTime">Target dinner / ready-to-serve time</label><input id="dinnerTime" type="time" value="18:30"></div>
-<div class="full"><label for="meat">Meat and cut</label><select id="meat">
-<optgroup label="Beef"><option value="beef_steak">Steak / filet / strip / ribeye</option><option value="beef_tritip">Tri-tip roast</option><option value="beef_primerib">Prime rib / standing rib roast</option><option value="beef_brisket">Brisket</option><option value="beef_chuck">Chuck roast / pot roast</option><option value="beef_short_ribs">Beef short ribs</option></optgroup>
-<optgroup label="Pork"><option value="pork_butt">Pork butt / shoulder (pulled pork)</option><option value="pork_ribs_baby">Baby back ribs</option><option value="pork_ribs_spare">Spare / St. Louis ribs</option><option value="pork_loin">Pork loin roast</option><option value="pork_tenderloin">Pork tenderloin</option><option value="pork_chops">Pork chops</option><option value="ham">Ham</option></optgroup>
-<optgroup label="Poultry"><option value="poultry">Chicken / turkey</option><option value="chicken_wings">Chicken wings</option></optgroup>
-<optgroup label="Other"><option value="salmon">Salmon fillet</option><option value="vegetables">Vegetables</option></optgroup></select></div>
-<div id="donenessGroup" class="full"><label for="doneness">Beef doneness target (estimate)</label><select id="doneness"><option value="125">Rare — 125°F</option><option value="135">Medium rare — 135°F</option><option value="145" selected>Medium — 145°F</option><option value="150">Medium well — 150°F</option><option value="160">Well done — 160°F</option></select></div>
-<div id="thicknessGroup" class="full conditional"><label for="thickness">Approximate thickness (inches)</label><input id="thickness" type="number" value="1.5" min="0.5" max="6" step="0.25"></div>
-<div id="poultryGroup" class="full conditional"><label for="poultryType">Poultry cut</label><select id="poultryType"><option value="pieces">Chicken pieces / parts</option><option value="whole_chicken">Whole chicken</option><option value="whole_turkey">Whole turkey</option></select></div>
-<div class="full"><label for="weight">Meat weight (lbs)</label><input id="weight" type="number" value="3" min="0.5" max="30" step="0.25"></div>
-<div><label for="startTemp">Starting meat temperature (°F)</label><input id="startTemp" type="number" value="38" min="35" max="80"></div>
-<div><label for="grillTemp">recteq set temperature (°F)</label><input id="grillTemp" type="number" value="225" min="180" max="500" step="5"></div>
-<div class="full"><label for="weatherMode">Outdoor temperature source</label><select id="weatherMode"><option value="manual">Enter temperature manually</option><option value="zip">US ZIP code lookup</option><option value="gps">Current GPS location</option></select></div>
-<div id="zipGroup" class="full conditional"><label for="zipCode">US ZIP code</label><div class="zip-row"><input id="zipCode" type="text" placeholder="e.g. 62301" maxlength="5" inputmode="numeric" autocomplete="postal-code" aria-describedby="weatherStatus"><button id="zipButton" class="small-btn" type="button">Get temperature</button></div></div>
-<div class="full"><label for="ambientTemp">Ambient outdoor temperature (°F)</label><input id="ambientTemp" type="number" value="65" min="-30" max="120" step="1" aria-describedby="weatherStatus"><div id="weatherStatus" class="status-text" role="status" aria-live="polite">Choose ZIP/GPS to look up local weather, or enter a temperature.</div></div>
-</div>
-<button class="calc-btn" id="calculateButton" type="button">Calculate Cook</button>
-<section id="results" class="results" aria-live="polite" hidden><h3>Cook estimate</h3><div class="result-grid"><div class="result-card"><span class="eyebrow">Put meat on grill</span><strong id="startOut">—</strong></div><div class="result-card"><span class="eyebrow">Estimated ready time</span><strong id="readyOut">—</strong></div><div class="result-card"><span class="eyebrow">Estimated cook time</span><strong id="durationOut">—</strong></div><div class="result-card" id="stallResult"><span class="eyebrow">Estimated stall / wrap point</span><strong id="stallOut">—</strong></div></div><p id="estimateNote" class="note"></p><p class="note"><strong>Estimate only:</strong> Actual cook times vary with cut, shape, grill calibration, weather and other conditions. Use a reliable food thermometer and verify safe doneness.</p><button class="begin-btn" id="beginCook" type="button">Begin Cook</button></section>
-</section>
-<section id="cookPage" class="page" aria-labelledby="cookHeading" hidden>
-<h2 id="cookHeading">Active Cook</h2><p id="activeSummary" class="hint">Your cook is underway.</p><div class="alert"><strong>Before you continue:</strong> Cook settings are locked for this session. Leaving this page, using Back, or returning to Cook Setup will end this cook and erase its timers and probe readings.</div>
-<div class="timer-grid"><div class="timer-card"><span class="eyebrow">Estimated cook time remaining</span><div class="timer-display" id="cookTimer" role="timer">00:00:00</div></div><div class="timer-card" id="stallTimerCard"><span class="eyebrow">Estimated time until stall / wrap</span><div class="timer-display" id="stallTimer">--:--:--</div></div></div>
-<div class="timer-actions"><button id="pauseButton" class="primary" type="button">Pause timers</button><button id="resumeButton" type="button" hidden>Resume timers</button></div>
-<section class="panel"><h3>Temperature graph</h3><p class="hint">Add readings from either probe; each point is plotted at the cook's elapsed time.</p><div class="probe-row"><div><label for="probe1">Probe 1 reading (°F)</label><input id="probe1" type="number" min="35" max="220" step="1" placeholder="e.g. 145"></div><div><label for="probe2">Probe 2 reading (°F)</label><input id="probe2" type="number" min="35" max="220" step="1" placeholder="e.g. 152"></div><button id="addReading" class="small-btn" type="button">Add reading</button></div><p id="probeStatus" class="hint" aria-live="polite"></p><div class="chart-wrap"><svg id="temperatureChart" viewBox="0 0 600 320" role="img" aria-label="Cook temperature graph showing estimated temperature and probe readings"></svg></div><div class="hint">Red: estimate · Blue: Probe 1 · Green: Probe 2</div><ul id="readingList" class="reading-list"></ul></section>
-<button id="endCook" class="secondary-btn" type="button">End cook and return to setup</button>
-</section></main>
+  <header class="brand-header">
+    <svg class="brand-logo" viewBox="0 0 320 95" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="recteq Cook Estimator">
+      <path d="M122 14 C112 22, 114 36, 134 40 L142 35 C128 32, 125 22, 131 13 C127 12, 124 12, 122 14 Z" fill="#dc2626"/>
+      <path d="M198 14 C208 22, 206 36, 186 40 L178 35 C192 32, 195 22, 189 13 C193 12, 196 12, 198 14 Z" fill="#dc2626"/>
+      <path d="M144 33 L176 33 L169 45 L151 45 Z" fill="#a1a1aa"/>
+      <circle cx="160" cy="48" r="5" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="160" y="84" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="40" letter-spacing="2" fill="#f4f4f5">rec<tspan fill="#dc2626">teq</tspan></text>
+    </svg>
+    <p class="brand-subtitle">Cook &amp; Dinner Schedule Planner</p>
+  </header>
+
+  <div class="page-nav">
+    <label for="pageSelector">Choose a page</label>
+    <select id="pageSelector">
+      <option value="setup">Cook Setup</option>
+      <option value="cook">Active Cook</option>
+    </select>
+  </div>
+
+  <!-- ===================== SETUP PAGE ===================== -->
+  <section id="setupPage" class="page" aria-labelledby="setupHeading">
+    <h2 id="setupHeading">Cook Setup</h2>
+    <p class="hint">Enter your cook details. The schedule updates as you type; select Begin Cook when the meat goes on.</p>
+
+    <div class="schedule-box">
+      <label for="scheduleMode">When are you cooking?</label>
+      <select id="scheduleMode">
+        <option value="now" selected>Start now — show when dinner is ready</option>
+        <option value="end">End by dinner time — show when to put meat on</option>
+      </select>
+      <div id="dinnerGroup" class="conditional">
+        <label for="dinnerTime">Target dinner / ready-to-serve time</label>
+        <input id="dinnerTime" type="time" value="18:30">
+      </div>
+    </div>
+
+    <div class="setup-grid">
+      <div class="full">
+        <label for="meat">Meat and cut</label>
+        <select id="meat">
+          <optgroup label="Beef">
+            <option value="beef_steak">Steak / filet / strip / ribeye</option>
+            <option value="beef_tritip">Tri-tip roast</option>
+            <option value="beef_primerib">Prime rib / standing rib roast</option>
+            <option value="beef_brisket">Brisket (low &amp; slow)</option>
+            <option value="beef_chuck">Chuck roast / pot roast</option>
+            <option value="beef_short_ribs">Beef short ribs</option>
+          </optgroup>
+          <optgroup label="Pork">
+            <option value="pork_butt">Pork butt / shoulder (pulled pork)</option>
+            <option value="pork_ribs_baby">Baby back ribs</option>
+            <option value="pork_ribs_spare">Spare / St. Louis ribs</option>
+            <option value="pork_loin">Pork loin roast</option>
+            <option value="pork_tenderloin">Pork tenderloin</option>
+            <option value="pork_chops">Pork chops</option>
+            <option value="ham">Ham</option>
+          </optgroup>
+          <optgroup label="Poultry">
+            <option value="poultry">Chicken / turkey</option>
+            <option value="chicken_wings">Chicken wings</option>
+          </optgroup>
+          <optgroup label="Other">
+            <option value="salmon">Salmon fillet</option>
+            <option value="vegetables">Vegetables</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div id="donenessGroup" class="full">
+        <label for="doneness">Beef doneness (estimate; use a thermometer)</label>
+        <select id="doneness">
+          <option value="125">Rare (Target: 125°F | Pull at ~120°F)</option>
+          <option value="135">Medium-Rare (Target: 135°F | Pull at ~130°F)</option>
+          <option value="145" selected>Medium (Target: 145°F | Pull at ~140°F)</option>
+          <option value="150">Medium-Well (Target: 150°F | Pull at ~145°F)</option>
+          <option value="160">Well Done (Target: 160°F | Pull at ~155°F)</option>
+        </select>
+      </div>
+      <div id="thicknessGroup" class="full conditional">
+        <label for="thickness" id="thicknessLabel">Approximate thickness (inches)</label>
+        <input id="thickness" type="number" value="1.5" min="0.5" max="6" step="0.25" aria-describedby="profileHelp">
+      </div>
+      <div id="poultryGroup" class="full conditional">
+        <label for="poultryType">Poultry cut</label>
+        <select id="poultryType">
+          <option value="pieces">Chicken pieces / parts</option>
+          <option value="whole_chicken">Whole chicken</option>
+          <option value="whole_turkey">Whole turkey</option>
+        </select>
+      </div>
+      <div id="profileHelp" class="full status-text">Thickness is a rough timing input; shape and starting temperature also matter.</div>
+
+      <div class="full">
+        <label for="weight">Meat weight (lbs)</label>
+        <input id="weight" type="number" value="3" min="0.5" max="30" step="0.25" required>
+      </div>
+      <div class="full">
+        <label for="startTemp">Starting meat temperature (°F)</label>
+        <input id="startTemp" type="number" value="38" min="35" max="80" step="1" required aria-describedby="startTempHelp">
+        <div class="status-text" id="startTempHelp">Enter the meat's approximate temperature before cooking (35–80°F).</div>
+      </div>
+      <div class="full">
+        <label for="grillTemp">recteq set temperature (°F)</label>
+        <div class="grill-temp-control">
+          <input type="range" id="grillTemp" value="225" min="180" max="500" step="5" aria-valuemin="180" aria-valuemax="500" aria-label="recteq set temperature">
+          <output class="grill-temp-value" id="grillTempOut" for="grillTemp">225°F</output>
+        </div>
+      </div>
+
+      <div class="full">
+        <label for="weatherMode">Outdoor temperature source</label>
+        <select id="weatherMode">
+          <option value="manual" selected>Enter temperature manually</option>
+          <option value="zip">US ZIP code lookup</option>
+          <option value="gps">Current GPS location</option>
+        </select>
+      </div>
+      <div id="zipGroup" class="full conditional">
+        <label for="zipCode">US ZIP code</label>
+        <div class="zip-row">
+          <input id="zipCode" type="text" placeholder="e.g. 62301" maxlength="5" inputmode="numeric" autocomplete="postal-code" aria-describedby="weatherStatus">
+          <button id="zipButton" class="small-btn" type="button">Get Temp</button>
+        </div>
+      </div>
+      <div class="full">
+        <label for="outdoorTemp">Outdoor temperature (°F)</label>
+        <input id="outdoorTemp" type="number" value="65" min="-30" max="120" step="1" required aria-describedby="weatherStatus">
+        <div id="weatherStatus" class="status-text" role="status" aria-live="polite">Adjust temperature above or switch source to ZIP / GPS.</div>
+      </div>
+    </div>
+
+    <button class="calc-btn" id="calculateButton" type="button">Calculate Cook &amp; Dinner Schedule</button>
+
+    <section id="results" class="results" aria-label="Cook schedule results" aria-live="polite">
+      <div class="timeline-grid">
+        <div class="time-card"><span class="time-label">Put meat on grill</span><span class="time-value" id="startTimeOut">--:--</span></div>
+        <div class="time-card" id="stallCard" hidden><span class="time-label">Est. stall / wrap</span><span class="time-value" id="stallTimeOut">--:--</span></div>
+        <div class="time-card"><span class="time-label">Est. pull from grill</span><span class="time-value" id="pullTimeOut">--:--</span></div>
+        <div class="time-card full"><span class="time-label">Ready to serve (after rest)</span><span class="time-value" id="serveTimeOut">--:--</span></div>
+      </div>
+      <p>Target internal temp: <span class="highlight" id="targetTempOut"></span></p>
+      <p>Pull from grill at: <span class="highlight" id="pullTempOut"></span></p>
+      <p>Active cook duration: <span class="highlight" id="durationOut"></span></p>
+      <p>Recommended rest time: <span class="highlight" id="restTimeOut"></span></p>
+      <p class="note" id="noteOut"></p>
+      <p class="note disclaimer"><strong>Estimate only:</strong> Actual cook time varies with meat thickness, starting temperature, grill calibration, wind, and altitude. Use a reliable food thermometer to verify doneness and follow current food-safety guidance.</p>
+      <button class="begin-btn" id="beginCook" type="button">Begin Cook</button>
+    </section>
+  </section>
+
+  <!-- ===================== ACTIVE COOK PAGE ===================== -->
+  <section id="cookPage" class="page" aria-labelledby="cookHeading" hidden>
+    <h2 id="cookHeading">Active Cook</h2>
+    <p id="activeSummary" class="hint">Your cook is underway.</p>
+    <div class="alert"><strong>Before you continue:</strong> Cook settings are locked for this session. Leaving this page, using Back, or returning to Cook Setup will end this cook and erase its timers and probe readings.</div>
+
+    <div class="timer-grid">
+      <div class="timer-card">
+        <span class="time-label">Estimated cook time remaining</span>
+        <div class="timer-display" id="cookTimer" role="timer">00:00:00</div>
+        <div class="timer-sub" id="cookTimerSub"></div>
+      </div>
+      <div class="timer-card" id="stallTimerCard">
+        <span class="time-label">Approx. time until stall / wrap</span>
+        <div class="timer-display" id="stallTimer" role="timer">--:--:--</div>
+        <div class="timer-sub" id="stallTimerSub"></div>
+      </div>
+      <div class="timer-card full" id="restTimerCard">
+        <span class="time-label" id="restTimerLabel">Rest timer</span>
+        <div class="timer-display" id="restTimer" role="timer">00:00:00</div>
+        <div class="timer-sub" id="restTimerSub">Start when you pull the meat off the grill.</div>
+      </div>
+    </div>
+
+    <div class="timer-controls">
+      <button id="pauseButton" class="timer-btn" type="button">Pause timers</button>
+      <button id="resumeButton" class="timer-btn" type="button" hidden>Resume timers</button>
+      <button id="restButton" class="timer-btn primary" type="button">Start Rest Timer</button>
+      <button id="restResetButton" class="timer-btn" type="button" disabled>Reset Rest Timer</button>
+    </div>
+    <div class="alarm-row">
+      <label class="alarm-label" for="alarmEnabled"><input type="checkbox" id="alarmEnabled" checked> Alarm chime</label>
+      <button type="button" class="small-btn" id="testChime" style="min-height:32px;padding:4px 10px;font-size:.78rem">Test Chime</button>
+    </div>
+
+    <section class="panel" aria-labelledby="chartTitle">
+      <h3 id="chartTitle">Estimated &amp; measured meat temperature</h3>
+      <p class="hint">Enter a reading from either or both probes; each point is timestamped automatically from the cook timer. The estimate shows a possible stall for low-and-slow meats.</p>
+      <div class="probe-row">
+        <div>
+          <label for="probe1">Probe 1 reading (°F)</label>
+          <input id="probe1" type="number" min="35" max="220" step="1" placeholder="e.g. 145">
+        </div>
+        <div>
+          <label for="probe2">Probe 2 reading (°F)</label>
+          <input id="probe2" type="number" min="35" max="220" step="1" placeholder="e.g. 152">
+        </div>
+        <button id="addReading" class="small-btn" type="button">Record Reading</button>
+      </div>
+      <p id="probeStatus" class="status-text" role="status" aria-live="polite"></p>
+      <div class="chart-wrap">
+        <svg id="temperatureChart" viewBox="0 0 600 320" role="img" aria-label="Estimated and measured meat temperature over cook time"></svg>
+      </div>
+      <div class="chart-legend" aria-hidden="true">
+        <span class="legend-item"><span class="legend-line"></span> Estimated</span>
+        <span class="legend-item"><span class="legend-line probe-one"></span> Probe 1</span>
+        <span class="legend-item"><span class="legend-line probe-two"></span> Probe 2</span>
+        <span class="legend-item"><span class="legend-line now"></span> Now</span>
+      </div>
+      <ol id="readingList" class="reading-list"></ol>
+    </section>
+
+    <button id="endCook" class="secondary-btn" type="button">End cook and return to setup</button>
+  </section>
+</main>
+
 <script>
-'use strict';
-const $=id=>document.getElementById(id);
-const profiles={
- beef_steak:{target:null,pull:-5,rest:10,rate:18,exp:1.05,stall:false,note:'Steaks are estimated using thickness and doneness; verify with a thermometer.'},beef_tritip:{target:null,pull:-5,rest:15,rate:24,exp:1.1,stall:false,note:'Rest before slicing; timing depends on roast shape.'},beef_primerib:{target:null,pull:-7,rest:25,rate:28,exp:1.15,stall:false,note:'Large roasts can carry over several degrees while resting.'},beef_brisket:{target:203,pull:203,rest:60,rate:75,exp:1.15,wrap:.6,stall:true,note:'Cook to bark, temperature, and probe tenderness; the wrap point is only a rough estimate.'},beef_chuck:{target:203,pull:203,rest:45,rate:70,exp:1.15,wrap:.6,stall:true,note:'Cook until probe-tender; timing varies with roast shape.'},beef_short_ribs:{target:203,pull:203,rest:20,rate:55,exp:1.15,wrap:.55,stall:true,note:'Cook until tender; thickness and bone size affect timing.'},pork_butt:{target:203,pull:203,rest:45,rate:80,exp:1.15,wrap:.6,stall:true,note:'Cook until probe-tender; finish temperature is a guide.'},pork_ribs_baby:{target:203,pull:203,rest:15,rate:0,exp:1.1,wrap:.55,stall:true,note:'Rack thickness and tenderness matter more than weight.'},pork_ribs_spare:{target:203,pull:203,rest:15,rate:0,exp:1.1,wrap:.55,stall:true,note:'Rack thickness and tenderness matter more than weight.'},pork_loin:{target:145,pull:140,rest:10,rate:25,exp:1.15,stall:false,note:'Allow a rest and verify doneness with a food thermometer.'},pork_tenderloin:{target:145,pull:140,rest:10,rate:20,exp:1.1,stall:false,note:'Tenderloin cooks quickly; verify doneness with a food thermometer.'},pork_chops:{target:145,pull:140,rest:5,rate:18,exp:1.05,stall:false,note:'Timing varies with chop thickness; verify with a thermometer.'},ham:{target:140,pull:140,rest:15,rate:25,exp:1.1,stall:false,note:'For fully cooked ham, heat according to package guidance; timing is an estimate.'},poultry:{target:165,pull:165,rest:15,rate:28,exp:1.15,stall:false,note:'Check the thickest parts with a food thermometer.'},chicken_wings:{target:175,pull:175,rest:5,rate:35,exp:1.1,stall:false,note:'Check doneness with a food thermometer; timing depends on size and crispness preference.'},salmon:{target:145,pull:135,rest:5,rate:0,exp:1.05,stall:false,note:'Timing depends primarily on fillet thickness.'},vegetables:{target:naN,pull:naN,rest:5,rate:35,exp:1.05,stall:false,note:'Vegetable cook time varies widely by type and size; check texture frequently.'}
-};
-const beef=new Set(['beef_steak','beef_tritip','beef_primerib']);
-let estimateData=null,session=null,tickId=null,readings=[],weatherRequest=0;
-function timeLabel(d){return new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(d)}
-function durationLabel(m){m=Math.max(1,Math.round(m));const h=Math.floor(m/60),r=m%60;return h?`${h} hr ${r} min`:`${r} min`}
-function formatClock(s){s=Math.max(0,Math.ceil(s));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')}
-function estimateCook(meat,w,grill,outdoor,target,thickness,starting){const p=profiles[meat],factor=Math.pow(225/grill,p.exp),ambient=1+Math.max(-.15,Math.min(.2,(65-outdoor)*.0015)),start=1+Math.max(-.08,Math.min(.15,(38-starting)*.002));let mins;if(meat==='beef_steak')mins=Math.max(15,thickness*(p.rate+(target-125)*.35)*factor*ambient*start);else if(meat==='salmon')mins=Math.max(20,thickness*22*factor*ambient);else if(meat==='pork_ribs_baby'||meat==='pork_ribs_spare')mins=(meat==='pork_ribs_baby'?300:360)*Math.max(.8,Math.min(1.35,thickness/1.5))*factor*ambient;else if(meat==='poultry'){const cut=$('poultryType').value,rate=cut==='whole_turkey'?18:cut==='whole_chicken'?22:p.rate;mins=w*rate*factor*ambient*start;}else if(meat==='chicken_wings')mins=Math.max(35,w*p.rate*factor*ambient);else if(meat==='vegetables')mins=Math.max(30,w*p.rate*factor);else mins=Math.max(20,w*p.rate*factor*ambient*start);if(p.stall)mins*=1.15;return Math.max(10,mins)}
-function updateConditional(){const meat=$('meat').value;$('donenessGroup').style.display=beef.has(meat)?'block':'none';$('thicknessGroup').style.display=['beef_steak','salmon','pork_ribs_baby','pork_ribs_spare'].includes(meat)?'block':'none';$('poultryGroup').style.display=meat==='poultry'?'block':'none';$('dinnerGroup').style.display=$('scheduleMode').value==='end'?'block':'none';$('stallResult').style.display=profiles[meat].stall?'block':'none';}
-function validate(id,min,max){const el=$(id),v=el.value.trim(),n=Number(v),ok=v!==''&&Number.isFinite(n)&&n>=min&&n<=max;el.setCustomValidity(ok?'':`Enter a value between ${min} and ${max}.`);return ok?n:null}
-function calculate(){updateConditional();const meat=$('meat').value,p=profiles[meat],w=validate('weight',.5,30),st=validate('startTemp',35,80),g=validate('grillTemp',180,500),out=validate('ambientTemp',-30,120),th=validate('thickness',.5,6);if([w,st,g,out].some(v=>v===null)||($('thicknessGroup').style.display!=='none'&&th===null)){for(const id of ['weight','startTemp','grillTemp','ambientTemp','thickness'])$(id).reportValidity();return false}if($('scheduleMode').value==='end'&&!$('dinnerTime').value){$('dinnerTime').reportValidity();return false}const target=beef.has(meat)?Number($('doneness').value):p.target,mins=estimateCook(meat,w,g,out,target,th||1.5,st),rest=p.rest,now=new Date();let start,ready;if($('scheduleMode').value==='now'){start=now;ready=new Date(now.getTime()+(mins+rest)*60000)}else{const [h,m]=$('dinnerTime').value.split(':').map(Number);ready=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m);if(ready<=now)ready.setDate(ready.getDate()+1);start=new Date(ready.getTime()-(mins+rest)*60000)}const stall=p.stall?mins*(p.wrap||.6):null;estimateData={meat,weight:w,startTemp:st,grillTemp:g,ambient:out,target,minutes:mins,rest,stallMinutes:stall,startAt:start,readyAt:ready,note:p.note};$('startOut').textContent=timeLabel(start);$('readyOut').textContent=timeLabel(ready);$('durationOut').textContent=`${durationLabel(mins)} + ${rest} min rest`;if(stall!==null){const at=new Date(start.getTime()+stall*60000);$('stallOut').textContent=`About ${durationLabel(stall)} after start (${timeLabel(at)})`}$('estimateNote').textContent=p.note;$('results').hidden=false;return true}
-function showPage(which){$('setupPage').hidden=which!=='setup';$('cookPage').hidden=which!=='cook';$('pageSelector').value=which}
-function warnEnd(){return confirm('Leaving the active cook will erase all cook info, timers, and probe readings. Leave anyway?')}
-function returnToSetup(ask=true){if(ask&&session&&!warnEnd())return false;clearInterval(tickId);tickId=null;session=null;readings=[];$('results').hidden=true;$('readingList').replaceChildren();$('probeStatus').textContent='';showPage('setup');return true}
-function beginCook(){if(!estimateData&&!calculate())return;if(!confirm('Begin this cook now? Settings cannot be changed after you start.'))return;session={started:Date.now(),duration:estimateData.minutes*60,stall:estimateData.stallMinutes===null?null:estimateData.stallMinutes*60,pausedAt:null,pausedTotal:0};readings=[];$('activeSummary').textContent=`${$('meat').selectedOptions[0].text} · ${estimateData.weight} lb · grill ${estimateData.grillTemp}°F · target ${Number.isFinite(estimateData.target)?estimateData.target+'°F':'check for tenderness'} · started ${timeLabel(new Date(session.started))}`;$('stallTimerCard').style.display=session.stall===null?'none':'block';$('pauseButton').hidden=false;$('resumeButton').hidden=true;showPage('cook');renderTick();tickId=setInterval(renderTick,1000);drawChart()}
-function elapsed(){return session?Math.max(0,((session.pausedAt||Date.now())-session.started-session.pausedTotal)/1000):0}
-function renderTick(){if(!session)return;const e=elapsed();$('cookTimer').textContent=formatClock(session.duration-e);if(session.stall!==null)$('stallTimer').textContent=formatClock(session.stall-e);drawChart()}
-function pause(){if(!session||session.pausedAt)return;session.pausedAt=Date.now();$('pauseButton').hidden=true;$('resumeButton').hidden=false;renderTick()}
-function resume(){if(!session||!session.pausedAt)return;session.pausedTotal+=Date.now()-session.pausedAt;session.pausedAt=null;$('pauseButton').hidden=false;$('resumeButton').hidden=true;renderTick()}
-function addReading(){if(!session)return;const v1=$('probe1').value===''?null:Number($('probe1').value),v2=$('probe2').value===''?null:Number($('probe2').value);if(v1===null&&v2===null){$('probeStatus').textContent='Enter a temperature for at least one probe.';return}if([v1,v2].some(v=>v!==null&&(!Number.isFinite(v)||v<35||v>220))){$('probeStatus').textContent='Probe readings must be between 35°F and 220°F.';return}readings.push({minutes:elapsed()/60,p1:v1,p2:v2});$('probe1').value='';$('probe2').value='';$('probeStatus').textContent='Reading saved.';renderReadings();drawChart()}
-function renderReadings(){const ul=$('readingList');ul.replaceChildren();readings.forEach((r,i)=>{const li=document.createElement('li');li.textContent=`${i+1}. ${durationLabel(r.minutes)} elapsed — ${[r.p1!==null?`Probe 1: ${r.p1}°F`:null,r.p2!==null?`Probe 2: ${r.p2}°F`:null].filter(Boolean).join(' · ')}`;ul.append(li)})}
-function drawChart(){const svg=$('temperatureChart');if(!svg||!session)return;const W=600,H=320,L=54,R=18,T=18,B=42,pw=W-L-R,ph=H-T-B,maxMin=Math.max(30,estimateData.minutes*1.1,...readings.map(r=>r.minutes)),maxTemp=Math.max(220,estimateData.target+10),minTemp=30,x=m=>L+Math.min(maxMin,m)/maxMin*pw,y=t=>T+(maxTemp-t)/(maxTemp-minTemp)*ph;let s='';for(let t=40;t<=200;t+=40)s+=`<line x1="${L}" y1="${y(t)}" x2="${W-R}" y2="${y(t)}" stroke="#3f3f46"/><text x="${L-8}" y="${y(t)+4}" fill="#a1a1aa" font-size="11" text-anchor="end">${t}°</text>`;const points=[];for(let i=0;i<=24;i++){const m=maxMin*i/24,temp=estimateData.startTemp+(estimateData.target-estimateData.startTemp)*Math.pow(Math.min(1,m/estimateData.minutes),.72);points.push(`${x(m)},${y(temp)}`)}s+=`<polyline points="${points.join(' ')}" fill="none" stroke="#f87171" stroke-width="3"/>`;for(const [key,color] of [['p1','#60a5fa'],['p2','#34d399']]){const rows=readings.filter(r=>r[key]!==null);if(rows.length)s+=`<polyline points="${rows.map(r=>`${x(r.minutes)},${y(r[key])}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2"/>`;rows.forEach(r=>s+=`<circle cx="${x(r.minutes)}" cy="${y(r[key])}" r="5" fill="${color}"/>`)}s+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#a1a1aa"/><text x="${W/2}" y="${H-8}" fill="#a1a1aa" font-size="12" text-anchor="middle">Elapsed cook time</text>`;svg.innerHTML=s}
-function fetchJson(url){return fetch(url,{signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw new Error('Request failed');return r.json()})}
-function setWeather(temp,label,id){if(id!==weatherRequest||$('weatherMode').value==='manual')return;$('ambientTemp').value=temp;$('weatherStatus').textContent=`${label}: ${temp}°F`;$('ambientTemp').setCustomValidity('');if(!$('results').hidden)calculate()}
-async function fetchWeatherByZip(){const zip=$('zipCode').value.trim(),id=++weatherRequest;if(!/^\d{5}$/.test(zip)){$('weatherStatus').textContent='Please enter a valid 5-digit US ZIP code.';return}$('zipButton').disabled=true;$('weatherStatus').textContent=`Looking up weather for ${zip}…`;try{const location=await fetchJson('https://api.zippopotam.us/us/'+encodeURIComponent(zip));if(!location.places?.length)throw new Error('ZIP not found');const place=location.places[0],url=`https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(place.latitude)}&longitude=${encodeURIComponent(place.longitude)}&current=temperature_2m&temperature_unit=fahrenheit`;const data=await fetchJson(url),temp=Number(data.current?.temperature_2m);if(!Number.isFinite(temp))throw new Error('Temperature unavailable');setWeather(Math.round(temp),`Live temp for ${place['place name']}, ${place['state abbreviation']}`,id)}catch(e){if(id===weatherRequest)$('weatherStatus').textContent='Could not load weather. Enter temperature manually or try GPS.'}finally{$('zipButton').disabled=false}}
-function fetchWeatherByGPS(){const id=++weatherRequest;if(!navigator.geolocation){$('weatherStatus').textContent='Location is unavailable. Enter temperature manually or use ZIP.';return}if(!window.isSecureContext&&location.hostname!=='localhost'){$('weatherStatus').textContent='GPS requires HTTPS. Enter temperature manually or use ZIP.';return}$('weatherStatus').textContent='Requesting location permission…';navigator.geolocation.getCurrentPosition(async pos=>{if(id!==weatherRequest||$('weatherMode').value!=='gps')return;$('weatherStatus').textContent='Loading local weather…';try{const url=`https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(pos.coords.latitude)}&longitude=${encodeURIComponent(pos.coords.longitude)}&current=temperature_2m&temperature_unit=fahrenheit`,data=await fetchJson(url),temp=Number(data.current?.temperature_2m);if(!Number.isFinite(temp))throw new Error('Temperature unavailable');setWeather(Math.round(temp),'Live GPS temp',id)}catch(e){if(id===weatherRequest)$('weatherStatus').textContent='Weather lookup failed. Enter temperature manually.'}},err=>{if(id===weatherRequest)$('weatherStatus').textContent=err.code===1?'Location permission denied. Enter temperature manually or use ZIP.':'Could not get location. Enter temperature manually or use ZIP.'},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})}
-$('scheduleMode').addEventListener('change',updateConditional);$('meat').addEventListener('change',()=>{updateConditional();estimateData=null;$('results').hidden=true});$('weatherMode').addEventListener('change',()=>{const mode=$('weatherMode').value;++weatherRequest;$('zipGroup').style.display=mode==='zip'?'block':'none';if(mode==='zip')$('weatherStatus').textContent='Enter a 5-digit ZIP code and select Get temperature.';else if(mode==='gps')fetchWeatherByGPS();else $('weatherStatus').textContent='Manual mode active. Enter outdoor temperature above.'});$('zipButton').addEventListener('click',fetchWeatherByZip);$('calculateButton').addEventListener('click',calculate);$('beginCook').addEventListener('click',beginCook);$('pauseButton').addEventListener('click',pause);$('resumeButton').addEventListener('click',resume);$('addReading').addEventListener('click',addReading);$('endCook').addEventListener('click',()=>returnToSetup(true));$('pageSelector').addEventListener('change',e=>{if(e.target.value==='cook'){if(session)showPage('cook');else{alert('Calculate your cook and select Begin Cook before opening the active cook page.');showPage('setup')}}else if(session){if(returnToSetup(true))showPage('setup')}else showPage('setup')});window.addEventListener('beforeunload',e=>{if(session){e.preventDefault();e.returnValue=''}});window.addEventListener('popstate',()=>{if(session){if(returnToSetup(true))history.pushState({setup:true},'','#setup');else history.pushState({cook:true},'','#active-cook')}});history.replaceState({setup:true},'','#setup');updateConditional();
+  "use strict";
+  const $ = id => document.getElementById(id);
+
+  const LIMITS = { weight: [0.5, 30], grillTemp: [180, 500], outdoorTemp: [-30, 120], thickness: [0.5, 6], startTemp: [35, 80] };
+  const BEEF = new Set(["beef_steak", "beef_tritip", "beef_primerib"]);
+  const THICKNESS_MEATS = ["beef_steak", "salmon", "pork_ribs_baby", "pork_ribs_spare"];
+
+  // target: finish temp (null = from doneness selector); pull: absolute temp, or negative offset from target.
+  const PROFILES = {
+    beef_steak:      { target: null, pull: -5, rest: 10, rate: 18, exp: 1.05, note: "Pull temperature is an estimate; carryover varies. For reverse-sear, smoke at a low temperature, then sear hot. Use a thermometer to check doneness." },
+    beef_tritip:     { target: null, pull: -5, rest: 15, rate: 24, exp: 1.1,  note: "Rest 15 minutes and slice against the grain; grain direction changes across the roast." },
+    beef_primerib:   { target: null, pull: -7, rest: 25, rate: 28, exp: 1.15, note: "Large roasts can carry over several degrees while resting loosely tented. Verify with a probe thermometer." },
+    beef_brisket:    { target: 203, pull: 203, rest: 60, rate: 75, exp: 1.15, wrap: 0.60, stall: true, note: "Wrap timing varies; consider wrapping when bark and internal temperature are where you want them. Cook to probe tenderness." },
+    beef_chuck:      { target: 203, pull: 203, rest: 45, rate: 70, exp: 1.15, wrap: 0.60, stall: true, note: "Cook until probe-tender; timing varies with roast shape." },
+    beef_short_ribs: { target: 203, pull: 203, rest: 20, rate: 55, exp: 1.15, wrap: 0.55, stall: true, note: "Cook until tender; thickness and bone size affect timing." },
+    pork_butt:       { target: 203, pull: 203, rest: 45, rate: 80, exp: 1.15, wrap: 0.60, stall: true, note: "Cook until probe-tender; the finish temperature is a guide, not a substitute for checking texture. Wrap timing is approximate." },
+    pork_ribs_baby:  { target: 203, pull: 203, rest: 15, rate: 0,  exp: 1.1,  wrap: 0.55, stall: true, note: "Rack thickness and tenderness matter more than weight. Use the bend test and check tenderness between the bones." },
+    pork_ribs_spare: { target: 203, pull: 203, rest: 15, rate: 0,  exp: 1.1,  wrap: 0.55, stall: true, note: "Rack thickness and tenderness matter more than weight. Use the bend test and check tenderness between the bones." },
+    pork_loin:       { target: 145, pull: 140, rest: 10, rate: 25, exp: 1.15, note: "For whole pork cuts, follow current food-safety guidance and allow the recommended rest." },
+    pork_tenderloin: { target: 145, pull: 140, rest: 10, rate: 20, exp: 1.1,  note: "Tenderloin cooks quickly; verify doneness with a food thermometer." },
+    pork_chops:      { target: 145, pull: 140, rest: 5,  rate: 18, exp: 1.05, note: "Timing varies with chop thickness; verify with a thermometer." },
+    ham:             { target: 140, pull: 140, rest: 15, rate: 25, exp: 1.1,  note: "For fully cooked ham, heat according to package guidance; timing is an estimate." },
+    poultry:         { target: 165, pull: 165, rest: 15, rate: 28, exp: 1.15, note: "Check the thickest parts with a food thermometer. Whole birds and individual pieces have very different timing; always verify safe doneness." },
+    chicken_wings:   { target: 175, pull: 175, rest: 5,  rate: 35, exp: 1.1,  note: "Check doneness with a food thermometer; timing depends on size and crispness preference." },
+    salmon:          { target: 145, pull: 135, rest: 5,  rate: 0,  exp: 1.05, note: "Timing depends primarily on fillet thickness. Follow food-safety advice for seafood; personal doneness preferences may differ." },
+    vegetables:      { target: null, pull: null, rest: 5, rate: 35, exp: 1.05, noTemp: true, note: "Vegetable cook time varies widely by type and size; check texture frequently." }
+  };
+
+  let estimate = null;       // latest calculation from the setup page
+  let session = null;        // active cook session
+  let readings = [];         // { minutes, p1, p2 }
+  let tickId = null;
+  let weatherRequest = 0;
+
+  /* ---------- formatting ---------- */
+  function clock(d) { return new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(d); }
+  function addMins(d, m) { return new Date(d.getTime() + Math.round(m) * 60000); }
+  function formatDuration(mins) {
+    const m = Math.max(1, Math.round(mins)), h = Math.floor(m / 60), r = m % 60;
+    return h ? h + " hr" + (h > 1 ? "s " : " ") + r + " mins" : r + " mins";
+  }
+  function formatElapsed(minutes) {
+    const m = Math.floor(minutes), h = Math.floor(m / 60), r = m % 60;
+    return h ? `${h} hr ${r} min` : `${m} min`;
+  }
+  function formatHMS(seconds) {
+    const s = Math.max(0, Math.ceil(seconds));
+    return [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(n => String(n).padStart(2, "0")).join(":");
+  }
+
+  /* ---------- setup page ---------- */
+  function validateInput(id) {
+    const input = $(id), value = input.value.trim(), n = Number(value), [min, max] = LIMITS[id];
+    const ok = value !== "" && Number.isFinite(n) && n >= min && n <= max;
+    input.setCustomValidity(ok ? "" : `Enter a value between ${min} and ${max}.`);
+    return ok ? n : null;
+  }
+
+  function updateConditional() {
+    const meat = $("meat").value, isRibs = meat.startsWith("pork_ribs");
+    $("donenessGroup").style.display = BEEF.has(meat) ? "block" : "none";
+    $("thicknessGroup").style.display = THICKNESS_MEATS.includes(meat) ? "block" : "none";
+    $("poultryGroup").style.display = meat === "poultry" ? "block" : "none";
+    $("dinnerGroup").style.display = $("scheduleMode").value === "end" ? "block" : "none";
+    $("thicknessLabel").textContent = isRibs ? "Rack thickness (inches; ~1 thin, 1.5 average, 2 thick)" : "Approximate thickness (inches)";
+  }
+
+  function estimateCook(meat, w, grill, outdoor, target, thick, starting) {
+    const p = PROFILES[meat], factor = Math.pow(225 / grill, p.exp);
+    let m;
+    if (meat === "beef_steak") {
+      m = Math.max(15, w * (p.rate + (target - 125) * 0.35) * (thick / 1.5)) * factor;
+    } else if (meat === "beef_tritip" || meat === "beef_primerib") {
+      m = w * (p.rate + (target - 125) * 0.35) * factor;
+    } else if (meat === "pork_ribs_baby" || meat === "pork_ribs_spare") {
+      const base = meat === "pork_ribs_baby" ? 240 : 300, baseWeight = meat === "pork_ribs_baby" ? 2.5 : 3.5;
+      m = (base + Math.max(0, w - baseWeight) * 20) * Math.max(0.8, Math.min(1.35, thick / 1.5)) * factor;
+    } else if (meat === "poultry") {
+      const cut = $("poultryType").value;
+      m = w * (cut === "whole_turkey" ? 18 : cut === "whole_chicken" ? 22 : p.rate) * factor;
+    } else if (meat === "salmon") {
+      m = (35 + Math.max(0, w - 1.5) * 10) * Math.max(0.75, thick / 1.25) * factor;
+    } else if (meat === "chicken_wings") {
+      m = Math.max(35, w * p.rate * factor);
+    } else if (meat === "pork_chops") {
+      m = Math.max(15, w * p.rate * factor);
+    } else if (meat === "vegetables") {
+      m = Math.max(20, w * p.rate * factor);
+    } else {
+      m = w * p.rate * factor;
+    }
+    if (outdoor < 60) m *= 1 + Math.min(0.12, (60 - outdoor) * 0.002);
+    if (!p.noTemp) m *= Math.max(0.97, Math.min(1.08, 1 + (70 - starting) * 0.0015));
+    return Math.max(5, m);
+  }
+
+  function runCalculation() {
+    updateConditional();
+    const w = validateInput("weight"), g = validateInput("grillTemp"), o = validateInput("outdoorTemp");
+    const th = validateInput("thickness"), st = validateInput("startTemp");
+    if (g !== null) {
+      $("grillTempOut").textContent = g + "°F";
+      $("grillTemp").setAttribute("aria-valuenow", String(g));
+      $("grillTemp").setAttribute("aria-valuetext", g + " degrees Fahrenheit");
+    }
+    const meat = $("meat").value, p = PROFILES[meat];
+    const thickNeeded = THICKNESS_MEATS.includes(meat);
+    const valid = w !== null && g !== null && o !== null && st !== null && (!thickNeeded || th !== null);
+    $("calculateButton").disabled = !valid;
+    $("beginCook").disabled = !valid;
+    if (!valid) {
+      estimate = null;
+      $("noteOut").textContent = "Correct the highlighted values to see an estimate. Values must be within the ranges shown on the inputs.";
+      return false;
+    }
+
+    const target = BEEF.has(meat) ? Number($("doneness").value) : p.target;
+    const pullTemp = p.noTemp ? null : (p.pull < 0 ? target + p.pull : p.pull);
+    const total = estimateCook(meat, w, g, o, target, th || 1.5, st);
+    const minCook = Math.max(1, Math.round(total * 0.9));
+    const maxCook = Math.max(minCook, Math.round(total * 1.1));
+    const cookMinutes = Math.max(1, Math.round(total));
+    const wrapMinutes = p.wrap ? Math.round(cookMinutes * p.wrap) : 0;
+
+    // Schedule
+    const now = new Date();
+    let start;
+    if ($("scheduleMode").value === "now") {
+      start = now;
+      $("startTimeOut").textContent = "Now (" + clock(now) + ")";
+      $("pullTimeOut").textContent = clock(addMins(now, minCook)) + " – " + clock(addMins(now, maxCook));
+      $("serveTimeOut").textContent = clock(addMins(now, minCook + p.rest)) + " – " + clock(addMins(now, maxCook + p.rest));
+    } else {
+      const [h, m] = ($("dinnerTime").value || "18:30").split(":").map(Number);
+      const dinner = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0, 0);
+      if (dinner <= now) dinner.setDate(dinner.getDate() + 1);
+      const pull = addMins(dinner, -p.rest);
+      start = addMins(pull, -maxCook);
+      $("startTimeOut").textContent = clock(start) + " – " + clock(addMins(pull, -minCook));
+      $("pullTimeOut").textContent = "Around " + clock(pull);
+      $("serveTimeOut").textContent = clock(dinner);
+    }
+    if (wrapMinutes) {
+      $("stallTimeOut").textContent = "Around " + clock(addMins(start, wrapMinutes));
+      $("stallCard").hidden = false;
+    } else {
+      $("stallCard").hidden = true;
+    }
+
+    $("targetTempOut").textContent = p.noTemp ? "Check texture" : target + "°F";
+    $("pullTempOut").textContent = p.noTemp ? "When tender" : pullTemp + "°F";
+    $("durationOut").textContent = formatDuration(minCook) + " – " + formatDuration(maxCook);
+    $("restTimeOut").textContent = p.rest + " mins";
+    $("noteOut").textContent = p.note + (wrapMinutes ? " Wrap alert is a rough fraction of estimated cook time, not a prediction of the stall." : "");
+
+    estimate = { meat, weight: w, grillTemp: g, outdoorTemp: o, startTemp: st, target, pullTemp,
+                 cookMinutes, minCook, maxCook, wrapMinutes, rest: p.rest, stall: !!p.stall, noTemp: !!p.noTemp };
+    return true;
+  }
+
+  /* ---------- weather ---------- */
+  function timeoutSignal(ms) {
+    const controller = new AbortController(), id = setTimeout(() => controller.abort(), ms);
+    return { signal: controller.signal, clear: () => clearTimeout(id) };
+  }
+  async function fetchJson(url) {
+    const t = timeoutSignal(10000);
+    try {
+      const r = await fetch(url, { signal: t.signal });
+      if (!r.ok) throw new Error("Request failed");
+      return await r.json();
+    } finally { t.clear(); }
+  }
+  function weatherUrl(lat, lon) {
+    return "https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(lat) + "&longitude=" + encodeURIComponent(lon) +
+      "&current=temperature_2m&temperature_unit=fahrenheit";
+  }
+  function weatherValue(data) {
+    const v = Number(data && data.current && data.current.temperature_2m);
+    if (!Number.isFinite(v)) throw new Error("Temperature unavailable");
+    return Math.round(v);
+  }
+  function setWeather(temp, label, id) {
+    if (id !== weatherRequest || $("weatherMode").value === "manual") return;
+    $("outdoorTemp").value = temp;
+    $("weatherStatus").textContent = `${label}: ${temp}°F`;
+    runCalculation();
+  }
+  function onWeatherModeChange() {
+    const mode = $("weatherMode").value;
+    weatherRequest++;
+    $("zipGroup").style.display = mode === "zip" ? "block" : "none";
+    if (mode === "zip") $("weatherStatus").textContent = "Enter a 5-digit US ZIP code and click Get Temp.";
+    else if (mode === "gps") fetchWeatherByGPS();
+    else $("weatherStatus").textContent = "Manual mode active. Enter outdoor temperature above.";
+  }
+  async function fetchWeatherByZip() {
+    const zip = $("zipCode").value.trim(), id = ++weatherRequest;
+    if (!/^\d{5}$/.test(zip)) { $("weatherStatus").textContent = "Please enter a valid 5-digit US ZIP code."; return; }
+    $("zipButton").disabled = true;
+    $("weatherStatus").textContent = `Looking up weather for ${zip}…`;
+    try {
+      const loc = await fetchJson("https://api.zippopotam.us/us/" + encodeURIComponent(zip));
+      const place = loc.places && loc.places[0];
+      if (!place) throw new Error("ZIP not found");
+      const temp = weatherValue(await fetchJson(weatherUrl(place.latitude, place.longitude)));
+      setWeather(temp, `Live temp for ${place["place name"]}, ${place["state abbreviation"]}`, id);
+    } catch (e) {
+      if (id === weatherRequest) $("weatherStatus").textContent = e.name === "AbortError"
+        ? "Weather lookup timed out. Enter temperature manually."
+        : "Could not load weather. Enter temperature manually or try GPS.";
+    } finally { $("zipButton").disabled = false; }
+  }
+  function fetchWeatherByGPS() {
+    const id = ++weatherRequest;
+    if (!navigator.geolocation) { $("weatherStatus").textContent = "Location is unavailable. Enter temperature manually or use ZIP."; return; }
+    if (!window.isSecureContext && location.hostname !== "localhost") { $("weatherStatus").textContent = "GPS requires HTTPS. Enter temperature manually or use ZIP."; return; }
+    $("weatherStatus").textContent = "Requesting location permission…";
+    navigator.geolocation.getCurrentPosition(async pos => {
+      if (id !== weatherRequest || $("weatherMode").value !== "gps") return;
+      $("weatherStatus").textContent = "Loading local weather…";
+      try {
+        setWeather(weatherValue(await fetchJson(weatherUrl(pos.coords.latitude, pos.coords.longitude))), "Live GPS temp", id);
+      } catch (e) {
+        if (id === weatherRequest) $("weatherStatus").textContent = "Weather lookup failed. Enter temperature manually.";
+      }
+    }, err => {
+      if (id === weatherRequest) $("weatherStatus").textContent = err.code === 1
+        ? "Location permission denied. Enter temperature manually or use ZIP."
+        : "Could not get location. Enter temperature manually or use ZIP.";
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+  }
+
+  /* ---------- pages ---------- */
+  function showPage(which) {
+    $("setupPage").hidden = which !== "setup";
+    $("cookPage").hidden = which !== "cook";
+    $("pageSelector").value = which;
+  }
+  // Two-step confirmation before erasing an active cook (restored RESET safeguard).
+  function confirmEndCook() {
+    if (!confirm("Leaving the active cook will stop the timers and erase the cook start time and every recorded probe reading. Continue?")) return false;
+    if (prompt("To confirm, type RESET.", "") !== "RESET") {
+      alert("Cancelled. Your timers and recorded readings were kept.");
+      return false;
+    }
+    return true;
+  }
+  function endCook(ask) {
+    if (ask && session && !confirmEndCook()) return false;
+    clearInterval(tickId);
+    tickId = null;
+    session = null;
+    readings = [];
+    $("readingList").replaceChildren();
+    $("probeStatus").textContent = "";
+    showPage("setup");
+    runCalculation();
+    return true;
+  }
+
+  /* ---------- active cook ---------- */
+  function beginCook() {
+    if (!runCalculation()) return;
+    if (!confirm("Begin this cook now? Settings cannot be changed after you start.")) return;
+    const e = estimate;
+    session = {
+      estimate: e,
+      started: Date.now(), pausedAt: null, pausedTotal: 0,
+      cookAlarmed: false, stallAlarmed: false,
+      rest: null // { endsAt, remaining, alarmed }
+    };
+    readings = [];
+    const meatLabel = $("meat").selectedOptions[0].text;
+    const targetText = e.noTemp ? "check texture" : `target ${e.target}°F, pull ~${e.pullTemp}°F`;
+    $("activeSummary").textContent = `${meatLabel} · ${e.weight} lb · grill ${e.grillTemp}°F · ${targetText} · started ${clock(new Date(session.started))} · est. ${formatDuration(e.minCook)} – ${formatDuration(e.maxCook)}`;
+    $("stallTimerCard").style.display = e.wrapMinutes ? "block" : "none";
+    $("restTimerLabel").textContent = `Rest timer (${e.rest} min)`;
+    $("pauseButton").hidden = false;
+    $("resumeButton").hidden = true;
+    $("restButton").disabled = false;
+    $("restResetButton").disabled = true;
+    $("restTimer").textContent = formatHMS(e.rest * 60);
+    $("restTimer").classList.remove("done");
+    $("restTimerSub").textContent = "Start when you pull the meat off the grill.";
+    renderReadings();
+    showPage("cook");
+    history.pushState({ cook: true }, "", "#active-cook");
+    tick();
+    clearInterval(tickId);
+    tickId = setInterval(tick, 250);
+  }
+
+  function elapsedSeconds() {
+    if (!session) return 0;
+    return Math.max(0, ((session.pausedAt || Date.now()) - session.started - session.pausedTotal) / 1000);
+  }
+  function restRemaining() {
+    const r = session && session.rest;
+    if (!r) return null;
+    if (r.endsAt === null) return r.remaining;
+    return Math.max(0, (r.endsAt - Date.now()) / 1000);
+  }
+
+  let lastChartDraw = 0;
+  function tick() {
+    if (!session) return;
+    const e = session.estimate, el = elapsedSeconds();
+
+    const cookLeft = e.cookMinutes * 60 - el;
+    $("cookTimer").textContent = formatHMS(cookLeft);
+    $("cookTimer").classList.toggle("done", cookLeft <= 0);
+    $("cookTimerSub").textContent = cookLeft <= 0 ? "TIME IS UP! Check your recteq!" : session.pausedAt ? "Paused" : "";
+    if (cookLeft <= 0 && !session.cookAlarmed) { session.cookAlarmed = true; alarm(); }
+
+    if (e.wrapMinutes) {
+      const stallLeft = e.wrapMinutes * 60 - el;
+      $("stallTimer").textContent = formatHMS(stallLeft);
+      $("stallTimer").classList.toggle("done", stallLeft <= 0);
+      $("stallTimerSub").textContent = stallLeft <= 0 ? "Approximate wrap point reached — check bark and temp." : "";
+      if (stallLeft <= 0 && !session.stallAlarmed) { session.stallAlarmed = true; alarm(); }
+    }
+
+    const rest = restRemaining();
+    if (rest !== null) {
+      $("restTimer").textContent = formatHMS(rest);
+      $("restTimer").classList.toggle("done", rest <= 0);
+      if (rest <= 0) {
+        $("restTimerSub").textContent = "Rest complete — time to slice and serve!";
+        if (!session.rest.alarmed) { session.rest.alarmed = true; alarm(); }
+      } else {
+        $("restTimerSub").textContent = session.rest.endsAt === null ? "Paused" : "Meat resting…";
+      }
+    }
+
+    // Redraw the chart about once per second so the "now" line moves.
+    if (Date.now() - lastChartDraw > 1000) { lastChartDraw = Date.now(); drawChart(); }
+  }
+
+  function pauseTimers() {
+    if (!session || session.pausedAt) return;
+    session.pausedAt = Date.now();
+    const r = session.rest;
+    if (r && r.endsAt !== null) { r.remaining = Math.max(0, (r.endsAt - Date.now()) / 1000); r.endsAt = null; }
+    $("pauseButton").hidden = true;
+    $("resumeButton").hidden = false;
+    tick();
+  }
+  function resumeTimers() {
+    if (!session || !session.pausedAt) return;
+    session.pausedTotal += Date.now() - session.pausedAt;
+    session.pausedAt = null;
+    const r = session.rest;
+    if (r && r.endsAt === null && r.remaining > 0) r.endsAt = Date.now() + r.remaining * 1000;
+    $("pauseButton").hidden = false;
+    $("resumeButton").hidden = true;
+    tick();
+  }
+  function startRestTimer() {
+    if (!session) return;
+    const secs = session.estimate.rest * 60;
+    session.rest = session.pausedAt
+      ? { endsAt: null, remaining: secs, alarmed: false }
+      : { endsAt: Date.now() + secs * 1000, remaining: secs, alarmed: false };
+    $("restButton").disabled = true;
+    $("restResetButton").disabled = false;
+    tick();
+  }
+  function resetRestTimer() {
+    if (!session) return;
+    session.rest = null;
+    $("restButton").disabled = false;
+    $("restResetButton").disabled = true;
+    $("restTimer").textContent = formatHMS(session.estimate.rest * 60);
+    $("restTimer").classList.remove("done");
+    $("restTimerSub").textContent = "Start when you pull the meat off the grill.";
+  }
+
+  /* ---------- probe readings ---------- */
+  function addReading() {
+    if (!session) return;
+    const read = id => $(id).value.trim() === "" ? null : Number($(id).value);
+    const v1 = read("probe1"), v2 = read("probe2");
+    if (v1 === null && v2 === null) { $("probeStatus").textContent = "Enter a temperature for at least one probe."; return; }
+    if ([v1, v2].some(v => v !== null && (!Number.isFinite(v) || v < 35 || v > 220))) {
+      $("probeStatus").textContent = "Probe readings must be between 35°F and 220°F.";
+      return;
+    }
+    readings.push({ minutes: elapsedSeconds() / 60, p1: v1, p2: v2 });
+    $("probe1").value = "";
+    $("probe2").value = "";
+    renderReadings();
+    drawChart();
+    $("probe1").focus();
+  }
+  function renderReadings() {
+    const list = $("readingList");
+    list.replaceChildren();
+    readings.forEach((r, i) => {
+      const li = document.createElement("li");
+      const parts = [r.p1 !== null ? `Probe 1: ${r.p1}°F` : null, r.p2 !== null ? `Probe 2: ${r.p2}°F` : null].filter(Boolean);
+      li.textContent = `Reading ${i + 1}: ${parts.join(" · ")} at ${formatElapsed(r.minutes)}`;
+      list.appendChild(li);
+    });
+    $("probeStatus").textContent = readings.length
+      ? `${readings.length} reading${readings.length === 1 ? "" : "s"} recorded from cook start.`
+      : "Cook timer is running. Enter a probe temperature to timestamp it automatically.";
+  }
+
+  /* ---------- chart (stall-aware estimate + both probes) ---------- */
+  function estimatedTempAt(q, e) {
+    const start = e.startTemp, finish = e.pullTemp;
+    if (e.stall) {
+      const stallStart = 0.38, stallEnd = 0.72, stallLow = 150, stallHigh = 165;
+      if (q < stallStart) return start + (stallLow - start) * Math.pow(q / stallStart, 1.5);
+      const plateauEnd = stallLow + (stallHigh - stallLow) * 0.18;
+      if (q < stallEnd) return stallLow + (plateauEnd - stallLow) * ((q - stallStart) / (stallEnd - stallStart));
+      return plateauEnd + (finish - plateauEnd) * Math.pow((q - stallEnd) / (1 - stallEnd), 1.25);
+    }
+    return start + (finish - start) * Math.pow(q, 1.7);
+  }
+  function drawChart() {
+    const svg = $("temperatureChart");
+    if (!svg || !session) return;
+    const e = session.estimate, nowMin = elapsedSeconds() / 60;
+    const estimatedMax = Math.max(30, Math.round(e.cookMinutes * 1.1));
+    const latest = Math.max(nowMin, ...readings.map(r => r.minutes), 0);
+    const span = Math.max(estimatedMax, latest);
+    const step = [30, 60, 120, 180, 240, 360].find(st => span / st <= 8) || 480;
+    const maxMinutes = Math.max(step, Math.ceil(Math.max(estimatedMax, latest) / step) * step);
+    const probeTemps = readings.flatMap(r => [r.p1, r.p2]).filter(v => v !== null);
+    const temps = [e.startTemp, ...probeTemps].concat(e.noTemp ? [] : [e.pullTemp]);
+    if (temps.length === 1) temps.push(e.startTemp + 60);
+    const yMin = Math.floor(Math.min(...temps) / 10) * 10 - 10;
+    const yMax = Math.ceil(Math.max(...temps) / 10) * 10 + 10;
+    const plot = { left: 62, right: 578, top: 20, bottom: 258 };
+    const x = m => plot.left + Math.max(0, Math.min(maxMinutes, m)) / maxMinutes * (plot.right - plot.left);
+    const y = t => plot.bottom - (t - yMin) / (yMax - yMin) * (plot.bottom - plot.top);
+    const yStep = yMax - yMin > 120 ? 20 : 10;
+
+    let s = '<rect width="600" height="320" fill="#27272a"/>';
+    for (let v = Math.ceil(yMin / yStep) * yStep; v <= yMax; v += yStep) {
+      const py = y(v);
+      s += `<line x1="${plot.left}" y1="${py}" x2="${plot.right}" y2="${py}" stroke="#3f3f46"/>` +
+           `<text x="${plot.left - 8}" y="${py + 4}" text-anchor="end" fill="#d4d4d8" font-size="12">${v}°</text>`;
+    }
+    for (let m = 0; m <= maxMinutes; m += step) {
+      const px = x(m), label = m === 0 ? "0" : step >= 60 ? (m / 60) + " hr" : m + " min";
+      s += `<line x1="${px}" y1="${plot.top}" x2="${px}" y2="${plot.bottom}" stroke="#3f3f46"/>` +
+           `<text x="${px}" y="${plot.bottom + 22}" text-anchor="middle" fill="#d4d4d8" font-size="12">${label}</text>`;
+    }
+    s += '<text x="318" y="312" text-anchor="middle" fill="#d4d4d8" font-size="13">Elapsed cook time</text>' +
+         '<text x="16" y="140" text-anchor="middle" fill="#d4d4d8" font-size="13" transform="rotate(-90 16 140)">Meat temperature (°F)</text>';
+
+    if (!e.noTemp) {
+      let path = "";
+      for (let i = 0; i <= 60; i++) {
+        const q = i / 60;
+        path += (i ? "L" : "M") + x(e.cookMinutes * q).toFixed(1) + "," + y(estimatedTempAt(q, e)).toFixed(1) + " ";
+      }
+      s += `<path d="${path}" fill="none" stroke="#f87171" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+      s += `<circle cx="${x(0)}" cy="${y(e.startTemp)}" r="4" fill="#f87171"><title>Start: ${e.startTemp}°F</title></circle>`;
+      s += `<circle cx="${x(e.cookMinutes)}" cy="${y(e.pullTemp)}" r="4" fill="#f87171"><title>Estimated pull: ${e.pullTemp}°F at ${formatElapsed(e.cookMinutes)}</title></circle>`;
+    }
+
+    // "Now" marker
+    const nx = x(nowMin);
+    s += `<line x1="${nx}" y1="${plot.top}" x2="${nx}" y2="${plot.bottom}" stroke="#a1a1aa" stroke-width="1.5" stroke-dasharray="5 4"><title>Now: ${formatElapsed(nowMin)}</title></line>`;
+
+    [["p1", "#60a5fa", "Probe 1"], ["p2", "#34d399", "Probe 2"]].forEach(([key, color, label]) => {
+      const rows = [{ minutes: 0, temp: e.startTemp, start: true }]
+        .concat(readings.filter(r => r[key] !== null).map(r => ({ minutes: r.minutes, temp: r[key] })));
+      if (rows.length < 2) return;
+      s += `<path d="${rows.map((r, i) => (i ? "L" : "M") + x(r.minutes).toFixed(1) + "," + y(r.temp).toFixed(1)).join(" ")}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      rows.forEach(r => {
+        if (r.start) return;
+        s += `<circle cx="${x(r.minutes)}" cy="${y(r.temp)}" r="5" fill="${color}" stroke="#18181b" stroke-width="2"><title>${label}: ${r.temp}°F at ${formatElapsed(r.minutes)}</title></circle>`;
+      });
+    });
+    svg.innerHTML = s;
+  }
+
+  /* ---------- alarm chime ---------- */
+  function alarm() { if ($("alarmEnabled").checked) playChime(); }
+  async function playChime() {
+    let ctx;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      ctx = new AudioContextClass();
+      if (ctx.state === "suspended") await ctx.resume();
+      [523.25, 659.25, 783.99].forEach((f, i) => {
+        const at = ctx.currentTime + i * 0.22, osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.value = f;
+        gain.gain.setValueAtTime(0.25, at); gain.gain.exponentialRampToValueAtTime(0.001, at + 0.45);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(at); osc.stop(at + 0.45);
+      });
+      setTimeout(() => ctx.close().catch(() => {}), 1200);
+    } catch (err) { if (ctx && ctx.state !== "closed") ctx.close().catch(() => {}); }
+  }
+
+  /* ---------- wiring ---------- */
+  ["scheduleMode", "dinnerTime", "meat", "doneness", "thickness", "poultryType", "weight", "startTemp", "grillTemp", "outdoorTemp"]
+    .forEach(id => {
+      $(id).addEventListener("input", runCalculation);
+      $(id).addEventListener("change", runCalculation);
+    });
+  $("weatherMode").addEventListener("change", onWeatherModeChange);
+  $("zipButton").addEventListener("click", fetchWeatherByZip);
+  $("zipCode").addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); fetchWeatherByZip(); } });
+  $("calculateButton").addEventListener("click", runCalculation);
+  $("beginCook").addEventListener("click", beginCook);
+  $("pauseButton").addEventListener("click", pauseTimers);
+  $("resumeButton").addEventListener("click", resumeTimers);
+  $("restButton").addEventListener("click", startRestTimer);
+  $("restResetButton").addEventListener("click", resetRestTimer);
+  $("testChime").addEventListener("click", playChime);
+  $("addReading").addEventListener("click", addReading);
+  ["probe1", "probe2"].forEach(id => $(id).addEventListener("keydown", ev => {
+    if (ev.key === "Enter") { ev.preventDefault(); addReading(); }
+  }));
+  $("endCook").addEventListener("click", () => endCook(true));
+  $("pageSelector").addEventListener("change", ev => {
+    if (ev.target.value === "cook") {
+      if (session) showPage("cook");
+      else { alert("Calculate your cook and select Begin Cook before opening the Active Cook page."); showPage("setup"); }
+    } else if (session) {
+      if (!endCook(true)) showPage("cook");
+    } else showPage("setup");
+  });
+  window.addEventListener("beforeunload", ev => { if (session) { ev.preventDefault(); ev.returnValue = ""; } });
+  window.addEventListener("popstate", () => {
+    if (!session) { showPage("setup"); return; }
+    if (endCook(true)) history.replaceState({ setup: true }, "", "#setup");
+    else history.pushState({ cook: true }, "", "#active-cook");
+  });
+  history.replaceState({ setup: true }, "", "#setup");
+
+  showPage("setup");
+  runCalculation();
 </script>
 </body>
 </html>
